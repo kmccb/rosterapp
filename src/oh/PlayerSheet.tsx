@@ -3,17 +3,11 @@ import type { Week } from '../maxpreps/weeks';
 import { gameLabel } from '../stats/leaders';
 import type { PlayerStats } from '../stats/statsMatch';
 import { summarise } from '../stats/statsFormat';
+import { gradeLong } from './grade';
 import { formatHeight, formatWeight, fullName, type Player } from '../types';
 
 /** A week as the card prints it: its name, and what this player did in it. */
 export type PlayerWeek = { week: Week; stats: PlayerStats | undefined };
-
-const GRADE_WORDS: Record<string, string> = {
-  Fr: 'Freshman',
-  So: 'Sophomore',
-  Jr: 'Junior',
-  Sr: 'Senior',
-};
 
 /** "Sep 4 · Garfield", or a stretch of games when a week cannot be one game. */
 export const weekLabel = (week: Week): string => {
@@ -52,7 +46,7 @@ export function PlayerSheet({
   weeks: PlayerWeek[];
   onBack: () => void;
 }) {
-  const meta = [player.position, player.grade ? (GRADE_WORDS[player.grade] ?? player.grade) : '']
+  const meta = [player.position, gradeLong(player.grade)]
     .filter(Boolean)
     .join(' · ');
   const body = [formatHeight(player.heightIn), formatWeight(player.weightLb)].filter(Boolean).join(' · ');
