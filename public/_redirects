@@ -2,3 +2,5 @@
 # service worker answers any other path with Poland's own page.
 /oh/springfield   /oh/?school=springfield-new-middletown   302
 /oh/springfield/  /oh/?school=springfield-new-middletown   302
+/oh/poland        /oh/?school=poland-seminary-poland       302
+/oh/poland/       /oh/?school=poland-seminary-poland       302
