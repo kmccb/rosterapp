@@ -115,6 +115,17 @@ not a config bug — wait for the next cron. Consequences:
   `/print` and its terms have not been read — one request per team per run, by the school's
   say-so, is the steady footprint (plus two, once, for the team and conference pages); keep it that way.
 
+- **Basketball scores** (MaxPreps schedule pages) — calendars carry fixtures only (Poland's
+  Eventlink feed checked: no results on 456 past events). `scripts/maxpreps-scores.mjs` reads each
+  team in `maxpreps-schedules.json` from `/<st>/<town>/<school>/<sport>/[jv/]schedule/` (robots.txt
+  leaves these open, unlike `/print`), parses `__NEXT_DATA__`'s positional contest arrays
+  (`src/maxpreps/scheduleParse.ts`, indexes documented there, pinned to trimmed fixtures) and commits
+  `public/oh/scores/<slug>-<sport-with-dashes>.json`. Live-gated by `school_roster_sports` (falls
+  back to `paid-schools.json`). `.github/workflows/maxpreps-scores.yml` runs 05:00 + 15:00 UTC,
+  Nov–Mar. The fan page pairs a final with its own row by date plus a shared word of opponent
+  name or town (`withScores`, `src/oh/scores.ts`); a typed score wins, unlisted games aren't added.
+  Poland basketball (varsity + JV) is the first; **Poland is not in `paid-schools.json`**.
+
 ## Short addresses
 
 `public/_redirects` holds the printed-QR-code addresses (`/oh/<short-name>`, both slash forms).

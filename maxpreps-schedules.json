@@ -1,0 +1,14 @@
+{
+  "teams": [
+    {
+      "slug": "poland-seminary-poland",
+      "sport": "boys basketball",
+      "schedule": "https://www.maxpreps.com/oh/poland/poland-seminary-bulldogs/basketball/schedule/"
+    },
+    {
+      "slug": "poland-seminary-poland",
+      "sport": "boys jv basketball",
+      "schedule": "https://www.maxpreps.com/oh/poland/poland-seminary-bulldogs/basketball/jv/schedule/"
+    }
+  ]
+}

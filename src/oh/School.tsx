@@ -12,6 +12,7 @@ import { PlayerSheet } from './PlayerSheet';
 import { StatsTab } from './StatsTab';
 import { ScheduleTab } from './ScheduleTab';
 import { pastedGames } from './scheduleView';
+import { loadScores, withScores, type ScoresFile } from './scores';
 import { weeksFrom } from '../maxpreps/weeks';
 import { playerKey } from '../stats/statsMatch';
 import type { Player } from '../types';
@@ -184,6 +185,7 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
   // happens on screen until the network answers.
   const [rosterFetch, setRosterFetch] = useState<'idle' | 'loading' | 'done'>('idle');
   const [teamStats, setTeamStats] = useState<TeamStats | null>(null);
+  const [scores, setScores] = useState<ScoresFile | null>(null);
   // The table the network built, and the member list it was built for. The key
   // is what stops a re-entry into the tab refetching ten school files, and what
   // stops a previous school's table flashing up under this school's conference
@@ -453,6 +455,21 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
       .catch(() => {
         /* no stats is the ordinary case */
       });
+    return () => {
+      current = false;
+    };
+  }, [slug, sport, hasRoster]);
+
+  // Finals from MaxPreps for a schedule that comes with none (basketball's
+  // calendar carries fixtures only). Football's scores are the directory's.
+  // Keyed like the stats, so one sport's answer can't land on another's page.
+  useEffect(() => {
+    setScores(null);
+    if (!hasRoster || !sport || sport === 'football') return;
+    let current = true;
+    loadScores(slug, sport).then((f) => {
+      if (current) setScores(f);
+    });
     return () => {
       current = false;
     };
@@ -1124,7 +1141,7 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
                 ) : roster.schedule && roster.schedule.length > 0 ? (
                   <ScheduleTab
                     slug={slug}
-                    season={{ ...season, games: pastedGames(roster.schedule) }}
+                    season={{ ...season, games: pastedGames(withScores(roster.schedule, scores?.games ?? [])) }}
                     weather={null}
                     crest={crest}
                     withHistory={false}

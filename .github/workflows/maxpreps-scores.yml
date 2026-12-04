@@ -1,0 +1,59 @@
+name: Refresh basketball scores from MaxPreps
+
+# Basketball's schedule comes from the school's calendar, which carries no
+# results; MaxPreps has the final once a coach enters it, usually the same
+# night. So this looks at midnight Eastern, after the evening's games, and again
+# mid-morning for the ones entered late — one request per team per run, for the
+# teams in maxpreps-schedules.json that are live, and only in the winter season.
+#
+# It commits to main, and that push is the deploy. A run that could not read a
+# team's page leaves that team's file alone and fails, so GitHub's failure email
+# is the alert.
+on:
+  schedule:
+    - cron: '0 5 * 11,12,1,2,3 *'
+    - cron: '0 15 * 11,12,1,2,3 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maxpreps-scores
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Public values (they ship in the site's bundle), so repo variables. Unset,
+      # the script falls back to paid-schools.json for who is live.
+      - id: fetch
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: node scripts/maxpreps-scores.mjs
+
+      - name: Commit whatever changed
+        if: always() && steps.fetch.outcome != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          dir=public/oh/scores
+          if [ -d "$dir" ] || git ls-files --error-unmatch "$dir" >/dev/null 2>&1; then
+            git add -A "$dir/"
+          fi
+          if git diff --staged --quiet; then
+            echo "No new scores."
+            exit 0
+          fi
+          git commit -m "Basketball scores, $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

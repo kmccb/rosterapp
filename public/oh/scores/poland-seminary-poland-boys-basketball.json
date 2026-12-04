@@ -1,0 +1,162 @@
+{
+ "slug": "poland-seminary-poland",
+ "sport": "boys basketball",
+ "updated": "2026-12-04",
+ "source": "https://www.maxpreps.com/oh/poland/poland-seminary-bulldogs/basketball/schedule/",
+ "games": [
+  {
+   "date": "2026-12-04",
+   "time": "7:00 PM",
+   "opponent": "Austintown-Fitch",
+   "opponentCity": "Youngstown",
+   "home": false
+  },
+  {
+   "date": "2026-12-08",
+   "time": "7:00 PM",
+   "opponent": "Boardman",
+   "opponentCity": "Youngstown",
+   "home": false
+  },
+  {
+   "date": "2026-12-12",
+   "time": "5:15 PM",
+   "opponent": "Neshannock",
+   "opponentCity": "New Castle",
+   "home": true
+  },
+  {
+   "date": "2026-12-15",
+   "time": "7:00 PM",
+   "opponent": "Lakeview",
+   "opponentCity": "Cortland",
+   "home": false
+  },
+  {
+   "date": "2026-12-18",
+   "time": "7:00 PM",
+   "opponent": "McKinley",
+   "opponentCity": "Niles",
+   "home": false
+  },
+  {
+   "date": "2026-12-22",
+   "time": "7:00 PM",
+   "opponent": "Canfield",
+   "opponentCity": "Canfield",
+   "home": true
+  },
+  {
+   "date": "2026-12-29",
+   "time": "7:00 PM",
+   "opponent": "Memorial",
+   "opponentCity": "Campbell",
+   "home": false
+  },
+  {
+   "date": "2027-01-05",
+   "time": "7:00 PM",
+   "opponent": "Girard",
+   "opponentCity": "Girard",
+   "home": false
+  },
+  {
+   "date": "2027-01-08",
+   "time": "7:00 PM",
+   "opponent": "Struthers",
+   "opponentCity": "Struthers",
+   "home": true
+  },
+  {
+   "date": "2027-01-09",
+   "time": "1:30 PM",
+   "opponent": "Springfield",
+   "opponentCity": "New Middletown",
+   "home": false
+  },
+  {
+   "date": "2027-01-12",
+   "time": "7:00 PM",
+   "opponent": "Hubbard",
+   "opponentCity": "Hubbard",
+   "home": true
+  },
+  {
+   "date": "2027-01-15",
+   "time": "7:00 PM",
+   "opponent": "South Range",
+   "opponentCity": "Canfield",
+   "home": false
+  },
+  {
+   "date": "2027-01-19",
+   "time": "7:00 PM",
+   "opponent": "Lakeview",
+   "opponentCity": "Cortland",
+   "home": true
+  },
+  {
+   "date": "2027-01-22",
+   "time": "7:00 PM",
+   "opponent": "McKinley",
+   "opponentCity": "Niles",
+   "home": true
+  },
+  {
+   "date": "2027-01-23",
+   "time": "7:00 PM",
+   "opponent": "West Branch",
+   "opponentCity": "Beloit",
+   "home": false
+  },
+  {
+   "date": "2027-01-29",
+   "time": "7:00 PM",
+   "opponent": "Girard",
+   "opponentCity": "Girard",
+   "home": true
+  },
+  {
+   "date": "2027-02-02",
+   "time": "7:00 PM",
+   "opponent": "Struthers",
+   "opponentCity": "Struthers",
+   "home": false
+  },
+  {
+   "date": "2027-02-05",
+   "time": "7:00 PM",
+   "opponent": "Hubbard",
+   "opponentCity": "Hubbard",
+   "home": false
+  },
+  {
+   "date": "2027-02-09",
+   "time": "7:00 PM",
+   "opponent": "Salem",
+   "opponentCity": "Salem",
+   "home": true
+  },
+  {
+   "date": "2027-02-12",
+   "time": "7:00 PM",
+   "opponent": "South Range",
+   "opponentCity": "Canfield",
+   "home": true
+  },
+  {
+   "date": "2027-02-16",
+   "time": "7:00 PM",
+   "opponent": "Canfield",
+   "opponentCity": "Canfield",
+   "home": false
+  },
+  {
+   "date": "2027-02-19",
+   "time": "7:00 PM",
+   "opponent": "Howland",
+   "opponentCity": "Warren",
+   "home": true
+  }
+ ]
+}

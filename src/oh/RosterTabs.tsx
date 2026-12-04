@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Keypad } from '../components/Keypad';
 import { numberKey, numberMatches } from '../parse/rosterParse';
 import { inArea, positionsForArea, positionsOf, sidesOf } from '../roster/filters';
+import { gradeShort } from './grade';
 import { formatHeight, formatWeight, fullName, type Player, type Side } from '../types';
 
 /**
@@ -388,7 +389,7 @@ const Row = ({
   onSelect?: () => void;
 }) => {
   if (dense) {
-    const vitals = [formatHeight(player.heightIn), formatWeight(player.weightLb), player.grade]
+    const vitals = [formatHeight(player.heightIn), formatWeight(player.weightLb), gradeShort(player.grade)]
       .filter(Boolean)
       .join(' · ');
 
@@ -404,7 +405,7 @@ const Row = ({
     );
   }
 
-  const details = [player.position, formatHeight(player.heightIn), formatWeight(player.weightLb), player.grade]
+  const details = [player.position, formatHeight(player.heightIn), formatWeight(player.weightLb), gradeShort(player.grade)]
     .filter(Boolean)
     .join(' · ');
 
