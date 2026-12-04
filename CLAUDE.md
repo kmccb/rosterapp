@@ -139,6 +139,12 @@ them; season, glyph and order ask the base sport. A sport becomes teamed by bein
 `TEAMED` (`src/oh/manage/schools.ts`), which is what the panel's picker offers. Each team links
 the school's calendar with its own filter (`Basketball (Boys JV)`). The space-separated names
 fail `scripts/maxpreps.mjs`' `plainName`, so basketball stats will need a file-name slug first.
+A coach's roster **document** (title, staff, a header row once, then `Varsity` / `JV` / `Freshman`
+lists) can be pasted whole into any team's card: `src/oh/manage/rosterDoc.ts` cuts it into teams,
+drops the staff lines and gives each card its own list (a wrapper — `src/parse/rosterParse.ts` is
+the root app's and stays untouched). A non-football schedule (pasted or calendar) draws on
+football's Schedule screen via `pastedGames` in `src/oh/scheduleView.ts` — Next up card, record,
+a past game moves to Played even unscored — with no history file (that is football's).
 
 ## Supabase (migrations 0001–0008 APPLIED in production)
 

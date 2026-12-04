@@ -13,6 +13,7 @@ import { isDone, nextGame, type Game } from '../schedule/icalParse';
 import { clockOf, kickoffAt } from '../ohio/kickoff';
 import type { SchoolGame } from '../ohio/stateModel';
 import type { FixtureWeather } from './store';
+import type { ScheduleRow } from './scheduleParse';
 import { keyFor, meetings, outcome, type HeadToHeadRecord, type SchoolHistory } from './history';
 
 /**
@@ -48,6 +49,33 @@ export function asFixtures(season: SchoolGame[]): Fixture[] {
       opponentCity: g.opponentCity,
       overtime: g.overtime,
       timeKnown: clockOf(g.kickoff) !== null,
+    }));
+}
+
+/**
+ * A pasted or calendar-fed schedule (basketball, volleyball) in the directory's
+ * own game shape, so it draws on football's screen: the Next up card, the
+ * record, and the played games below the ones to come. A row with no score
+ * still moves to Played once its day is over — the game happened, nobody has
+ * typed the result yet — rather than sitting under Coming up for ever.
+ *
+ * No opponent here has a directory page to key on, so the name is the key, and
+ * two meetings with the same school this season still find each other.
+ */
+export function pastedGames(rows: ScheduleRow[]): SchoolGame[] {
+  return [...rows]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((r, i) => ({
+      week: i + 1,
+      date: r.date,
+      kickoff: r.time ?? '',
+      home: r.home,
+      opponent: r.opponent,
+      opponentCity: '',
+      opponentSlug: null,
+      ...(r.score
+        ? { result: { us: r.score.us, them: r.score.them, won: r.score.us > r.score.them } }
+        : {}),
     }));
 }
 
@@ -93,11 +121,13 @@ export const recordText = (r: Pick<Tally, 'won' | 'lost' | 'tied'>): string =>
   r.tied > 0 ? `${r.won}–${r.lost}–${r.tied}` : `${r.won}–${r.lost}`;
 
 /** "10 games · 5–3 — tap one for the record against them". No record before a game is played. */
-export function summaryLine(fixtures: Fixture[]): string {
+export function summaryLine(fixtures: Fixture[], tappable = true): string {
   const r = recordOf(fixtures);
   const record = r.played > 0 ? ` · ${recordText(r)}` : '';
   const games = `${fixtures.length} ${fixtures.length === 1 ? 'game' : 'games'}`;
-  return `${games}${record} — tap one for the record against them`;
+  // Without a history file a row opens only onto this season's own meetings,
+  // and most have none — so no promise that tapping does anything.
+  return tappable ? `${games}${record} — tap one for the record against them` : `${games}${record}`;
 }
 
 /**

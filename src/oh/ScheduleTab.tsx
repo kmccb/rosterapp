@@ -58,17 +58,29 @@ export function ScheduleTab({
   season,
   weather,
   crest,
+  withHistory = true,
 }: {
   slug: string;
   season: SchoolSeason;
   weather: FixtureWeather | null;
   /** The school's crest, which stands in for Poland's badge on game day. */
   crest: string | null;
+  /**
+   * The history file is football's (every result since 2011). A basketball
+   * page must not open onto football meetings, so it goes without.
+   */
+  withHistory?: boolean;
 }) {
   // Fetched here, when the tab is shown, and not with the page: most visits
   // never open the Schedule tab, and none of the others need the file.
-  const [history, setHistory] = useState<SchoolHistory | null>(() => keptHistory.get(slug) ?? null);
+  const [history, setHistory] = useState<SchoolHistory | null>(() =>
+    withHistory ? (keptHistory.get(slug) ?? null) : null,
+  );
   useEffect(() => {
+    if (!withHistory) {
+      setHistory(null);
+      return;
+    }
     const kept = keptHistory.get(slug);
     setHistory(kept ?? null);
     if (kept) return;
@@ -81,7 +93,7 @@ export function ScheduleTab({
     return () => {
       current = false;
     };
-  }, [slug]);
+  }, [slug, withHistory]);
 
   // One at a time, as on Poland's: two open panels push the rest of the season
   // off a phone's screen for no gain.
@@ -106,15 +118,17 @@ export function ScheduleTab({
       )}
 
       <p className="filter-line">
-        <span>{summaryLine(fixtures)}</span>
+        <span>{summaryLine(fixtures, withHistory)}</span>
       </p>
 
       <div className="fixtures">
         {sections.map((s) => (
           <div key={s.label}>
             <div className="group-head">{s.label}</div>
-            {s.games.map((g) => {
-              const id = `${g.date}-${g.opponentKey}`;
+            {/* The index rides in the id because a pasted schedule can hold a
+                doubleheader: same day, same opponent, two games. */}
+            {s.games.map((g, i) => {
+              const id = `${g.date}-${g.opponentKey}-${i}`;
               const h2h = meetingsWith(history, season.games, g.opponentKey);
               return (
                 <FixtureRow
@@ -354,10 +368,14 @@ function FixtureRow({
       </span>
       <span className="fixture-team">
         <span className="fixture-ha">{game.home ? 'vs' : 'at'}</span> {game.opponent}
-        <span className="fixture-sub">
-          {game.opponentCity}
-          {game.overtime ? ` · ${game.overtime}` : ''}
-        </span>
+        {/* A pasted schedule knows no opponent's town; an empty line would
+            only push the row taller. */}
+        {(game.opponentCity || game.overtime) && (
+          <span className="fixture-sub">
+            {game.opponentCity}
+            {game.overtime ? `${game.opponentCity ? ' · ' : ''}${game.overtime}` : ''}
+          </span>
+        )}
       </span>
       {/* The score once there is one, and the kickoff until then. A game over
           with no score yet gets neither: last Friday's kickoff time is not what
