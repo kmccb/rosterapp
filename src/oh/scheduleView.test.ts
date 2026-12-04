@@ -9,6 +9,7 @@ import {
   meetingsLine,
   meetingsWith,
   nextFixture,
+  pastedGames,
   recordOf,
   recordText,
   scheduleSections,
@@ -212,5 +213,31 @@ describe('loadHistory', () => {
   it('gives null rather than throwing with no signal', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('offline'))));
     expect(await loadHistory('springfield-new-middletown')).toBeNull();
+  });
+});
+
+describe('pastedGames', () => {
+  const rows = [
+    { date: '2026-12-08', home: false, time: '7:00 PM', opponent: 'Boardman' },
+    { date: '2026-11-17', home: true, time: '5:30 PM', opponent: 'Cardinal Mooney' },
+    { date: '2026-12-04', home: true, time: '7:00 PM', opponent: 'Canfield', score: { us: 61, them: 50 } },
+  ];
+
+  it('puts a pasted schedule in the directory’s game shape, in date order', () => {
+    const games = pastedGames(rows);
+    expect(games.map((g) => g.opponent)).toEqual(['Cardinal Mooney', 'Canfield', 'Boardman']);
+    expect(games[1].result).toEqual({ us: 61, them: 50, won: true });
+    expect(games[0].result).toBeUndefined();
+    expect(games[0].opponentSlug).toBeNull();
+  });
+
+  it('files a past game with no score under Played, not Coming up', () => {
+    const now = new Date('2026-12-05T12:00:00-05:00');
+    const sections = scheduleSections(asFixtures(pastedGames(rows)), now);
+    expect(sections.map((s) => [s.label, s.games.map((g) => g.opponent)])).toEqual([
+      ['Coming up', ['Boardman']],
+      ['Played', ['Canfield', 'Cardinal Mooney']],
+    ]);
+    expect(recordOf(asFixtures(pastedGames(rows)))).toMatchObject({ won: 1, lost: 0, played: 1 });
   });
 });

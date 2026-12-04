@@ -11,6 +11,7 @@ import { averageLabel, dayLabel, loadRegion, type RegionTable } from './regions'
 import { PlayerSheet } from './PlayerSheet';
 import { StatsTab } from './StatsTab';
 import { ScheduleTab } from './ScheduleTab';
+import { pastedGames } from './scheduleView';
 import { weeksFrom } from '../maxpreps/weeks';
 import { playerKey } from '../stats/statsMatch';
 import type { Player } from '../types';
@@ -23,7 +24,6 @@ import {
   type SchoolIdentity,
   type SchoolRoster,
 } from './rosterStore';
-import type { ScheduleRow } from './scheduleParse';
 import { applyLook, clearLook, lookGround, type LightColors } from './look';
 import { useMode } from './mode';
 import { ModeButton } from './ModeButton';
@@ -50,87 +50,6 @@ const fixtureDate = (g: SchoolGame): { day: string; month: string } => {
     day: d.toLocaleDateString(undefined, { day: 'numeric' }),
     month: d.toLocaleDateString(undefined, { month: 'short' }),
   };
-};
-
-/**
- * A pasted schedule, in the season list's own clothes.
- *
- * Volleyball and basketball have no scrapeable source, so their fixtures
- * arrive as rows the seller pasted into the panel. They still have to look
- * like football's — same rows, same grouping, same order — because a reader
- * moving between the two tabs shouldn't be able to tell which one came from
- * a scraper. The only thing missing is the opponent's town, which a pasted
- * row never carries.
- *
- * A drawn game renders as an L: ties are near-nonexistent in these sports
- * and the chip has two states, so a third would be a lot of machinery for a
- * row nobody will ever see.
- */
-const PastedSchedule = ({ rows }: { rows: ScheduleRow[] }) => {
-  const played = rows.filter((r) => r.score).sort((a, b) => b.date.localeCompare(a.date));
-  const coming = rows.filter((r) => !r.score).sort((a, b) => a.date.localeCompare(b.date));
-  const stack = (date: string) => {
-    const d = new Date(`${date}T12:00:00`);
-    return {
-      day: d.toLocaleDateString(undefined, { day: 'numeric' }),
-      month: d.toLocaleDateString(undefined, { month: 'short' }),
-    };
-  };
-  return (
-    <>
-      {coming.length > 0 && (
-        <>
-          <div className="group-head">Coming up</div>
-          {/* The index rides in the key because a doubleheader — same day,
-              same opponent, two games — is a real row a school can paste. */}
-          {coming.map((r, i) => {
-            const { day, month } = stack(r.date);
-            return (
-              <div className="fixture" key={`${r.date}-${r.opponent}-${i}`}>
-                <div className="fixture-row">
-                  <span className="fixture-date">
-                    <span className="fixture-month">{month}</span>
-                    {day}
-                  </span>
-                  <span className="fixture-team">
-                    <span className="fixture-ha">{r.home ? 'vs' : 'at'}</span> {r.opponent}
-                  </span>
-                  <span className="fixture-result">{r.time ?? ''}</span>
-                </div>
-              </div>
-            );
-          })}
-        </>
-      )}
-
-      {played.length > 0 && (
-        <>
-          <div className="group-head">Played</div>
-          {played.map((r, i) => {
-            const { day, month } = stack(r.date);
-            const won = r.score!.us > r.score!.them;
-            return (
-              <div className="fixture is-played" key={`${r.date}-${r.opponent}-${i}`}>
-                <div className="fixture-row">
-                  <span className="fixture-date">
-                    <span className="fixture-month">{month}</span>
-                    {day}
-                  </span>
-                  <span className="fixture-team">
-                    <span className="fixture-ha">{r.home ? 'vs' : 'at'}</span> {r.opponent}
-                  </span>
-                  <span className="fixture-result">
-                    <span className={`form-chip ${won ? 'won' : 'lost'}`}>{won ? 'W' : 'L'}</span>{' '}
-                    {r.score!.us}–{r.score!.them}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </>
-      )}
-    </>
-  );
 };
 
 /**
@@ -1202,8 +1121,14 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
                     was pasted for it. */}
                 {sport === 'football' ? (
                   <ScheduleTab slug={slug} season={season} weather={weather} crest={crest} />
-                ) : roster.schedule ? (
-                  <PastedSchedule rows={roster.schedule} />
+                ) : roster.schedule && roster.schedule.length > 0 ? (
+                  <ScheduleTab
+                    slug={slug}
+                    season={{ ...season, games: pastedGames(roster.schedule) }}
+                    weather={null}
+                    crest={crest}
+                    withHistory={false}
+                  />
                 ) : (
                   <p className="empty-text">No schedule added yet for {sportLabel(sport)}.</p>
                 )}

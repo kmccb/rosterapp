@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { School } from '../../ohio/stateModel';
-import { parseRoster } from '../../parse/rosterParse';
 import { stripBom } from '../../sync/rosterCheck';
 import { loadSchoolRoster } from '../rosterStore';
 import { parseSchedule } from '../scheduleParse';
@@ -17,6 +16,7 @@ import {
   toPlayers,
 } from './saveArgs';
 import { loadLeagueSuggestion, type LeagueSuggestion } from './leagueSuggest';
+import { parseForTeam } from './rosterDoc';
 import { sportLabel } from '../sportSeasons';
 import { rowIsLive, SPORT_CHOICES } from './schools';
 import { Sources } from './SourceLinks';
@@ -232,7 +232,10 @@ export function SportCard({
     setLeagueCleared(false);
   };
 
-  const parsed = useMemo(() => (pasted.trim() ? parseRoster(pasted) : null), [pasted]);
+  // A coach's document with Varsity and JV lists in it gives this card its
+  // own team's list, so the whole document can be pasted into either card.
+  const docRead = useMemo(() => (pasted.trim() ? parseForTeam(pasted, sport) : null), [pasted, sport]);
+  const parsed = docRead?.parsed ?? null;
   const players = useMemo(() => (parsed ? toPlayers(parsed.rows) : []), [parsed]);
   const skipped = useMemo(() => (parsed ? skippedRows(parsed.rows) : []), [parsed]);
   const schedParsed = useMemo(
@@ -427,8 +430,18 @@ export function SportCard({
               <>
                 <p className="mg-state">
                   {players.length} players read
+                  {docRead?.section && ` from the ${docRead.section.label} list`}
                   {skipped.length > 0 && ` · ${skipped.length} rows skipped`}
                 </p>
+                {docRead && docRead.others.length > 0 && (
+                  <p className="mg-hint">
+                    {docRead.section ? 'Also in this document: ' : 'This document lists only '}
+                    {docRead.others.map((o) => o.label).join(', ')}
+                    {docRead.section
+                      ? ' — paste it into that team’s card too.'
+                      : ', not this team. Paste it into that team’s card instead.'}
+                  </p>
+                )}
                 {skipped.length > 0 && (
                   <div className="mg-skip">
                     {skipped.map((s, i) => (
