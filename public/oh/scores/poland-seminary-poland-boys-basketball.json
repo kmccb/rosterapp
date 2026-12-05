@@ -1,7 +1,7 @@
 {
  "slug": "poland-seminary-poland",
  "sport": "boys basketball",
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "source": "https://www.maxpreps.com/oh/poland/poland-seminary-bulldogs/basketball/schedule/",
  "games": [
   {
@@ -9,7 +9,11 @@
    "time": "7:00 PM",
    "opponent": "Austintown-Fitch",
    "opponentCity": "Youngstown",
-   "home": false
+   "home": false,
+   "result": {
+    "us": 51,
+    "them": 55
+   }
   },
   {
    "date": "2026-12-08",
