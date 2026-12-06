@@ -48,6 +48,22 @@ describe('toPlayers', () => {
     expect(players.map((p) => p.lastName)).toEqual(['Miller', 'Ortiz']);
   });
 
+  it('takes a list with no number column whole — a team whose numbers are not out yet', () => {
+    const parsed = parseRoster('Name\tGrade\tPosition\nAlex Able\t9\tGuard\nBo Baker\t9\tForward\n');
+    const players = toPlayers(parsed.rows, parsed.columns);
+    expect(players.map((p) => [p.lastName, p.number])).toEqual([
+      ['Able', ''],
+      ['Baker', ''],
+    ]);
+    expect(skippedRows(parsed.rows, parsed.columns)).toEqual([]);
+  });
+
+  it('still leaves out one blank number in a list that has numbers', () => {
+    const parsed = parseRoster('7\tJake Miller\tQB\n\tSam Ortiz\tWR\n');
+    expect(toPlayers(parsed.rows, parsed.columns).map((p) => p.lastName)).toEqual(['Miller']);
+    expect(skippedRows(parsed.rows, parsed.columns)).toEqual([{ text: 'Sam Ortiz', issue: 'No jersey number' }]);
+  });
+
   it('names the rows it left out, for the seller to go fix the paste', () => {
     const parsed = parseRoster(
       '7\tJake Miller\tQB\t6-1\t185\tJr\n12\tSam Ortiz\tWR\t5-11\t160\tSo\n\tGarbled Row\t\t\t\t',

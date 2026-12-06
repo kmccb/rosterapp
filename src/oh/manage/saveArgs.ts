@@ -27,8 +27,18 @@ import type { ScheduleRow } from '../scheduleParse';
  * cross-check a count by eye is worse than the seller re-pasting a fixed
  * line. `skippedRows` below is what tells them which line to fix.
  */
-export const toPlayers = (rows: ParseResult['rows']): Player[] =>
-  rows.filter((r) => r.issues.length === 0).map((r) => ({ ...r.player }));
+export const toPlayers = (rows: ParseResult['rows'], columns?: ParseResult['columns']): Player[] =>
+  rows.filter((r) => issuesOf(r, columns).length === 0).map((r) => ({ ...r.player }));
+
+/*
+ * One exception to the rule above. A list pasted with no number column at all
+ * is not a list with a line gone wrong — it is a team whose numbers are not
+ * given out yet (a freshman list in December), and every player on it is
+ * waiting the same way. The fan page shows them under "Numbers to come". A
+ * single blank number in a list that has a number column is still a typo.
+ */
+const issuesOf = (row: ParseResult['rows'][number], columns?: ParseResult['columns']): string[] =>
+  columns && !columns.includes('number') ? row.issues.filter((i) => i !== 'No jersey number') : row.issues;
 
 /** One row the paste couldn't turn into a player, and why. */
 export type SkippedRow = { text: string; issue: string };
@@ -38,13 +48,13 @@ export type SkippedRow = { text: string; issue: string };
  * line in their paste: best-effort name when the parser found one, the raw
  * cells otherwise, plus the first (usually only) reason it was skipped.
  */
-export const skippedRows = (rows: ParseResult['rows']): SkippedRow[] =>
+export const skippedRows = (rows: ParseResult['rows'], columns?: ParseResult['columns']): SkippedRow[] =>
   rows
-    .filter((r) => r.issues.length > 0)
+    .filter((r) => issuesOf(r, columns).length > 0)
     .map((r) => {
       const name = [r.player.firstName, r.player.lastName].filter(Boolean).join(' ');
       const raw = r.raw.filter(Boolean).join(' ');
-      return { text: name || raw || '(blank row)', issue: r.issues[0] };
+      return { text: name || raw || '(blank row)', issue: issuesOf(r, columns)[0] };
     });
 
 /**
