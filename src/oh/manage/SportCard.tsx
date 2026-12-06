@@ -236,8 +236,8 @@ export function SportCard({
   // own team's list, so the whole document can be pasted into either card.
   const docRead = useMemo(() => (pasted.trim() ? parseForTeam(pasted, sport) : null), [pasted, sport]);
   const parsed = docRead?.parsed ?? null;
-  const players = useMemo(() => (parsed ? toPlayers(parsed.rows) : []), [parsed]);
-  const skipped = useMemo(() => (parsed ? skippedRows(parsed.rows) : []), [parsed]);
+  const players = useMemo(() => (parsed ? toPlayers(parsed.rows, parsed.columns) : []), [parsed]);
+  const skipped = useMemo(() => (parsed ? skippedRows(parsed.rows, parsed.columns) : []), [parsed]);
   const schedParsed = useMemo(
     () => (!football && schedulePasted.trim() ? parseSchedule(schedulePasted, season) : null),
     [football, schedulePasted, season],
@@ -454,7 +454,7 @@ export function SportCard({
                 <div className="mg-review">
                   {players.slice(0, 60).map((p) => (
                     <div className="mg-review-row" key={p.id}>
-                      <b>#{p.number}</b> {p.firstName} {p.lastName}
+                      <b>{p.number ? `#${p.number}` : 'No number yet'}</b> {p.firstName} {p.lastName}
                       <span className="mg-hint">
                         {p.position}
                         {p.grade && ` · ${p.grade}`}

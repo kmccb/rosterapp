@@ -155,7 +155,9 @@ const byDecade = (players: Player[]) => {
   const groups: Array<{ label: string; players: Player[] }> = [];
   for (const p of players) {
     const tens = Math.floor(Number(numberKey(p.number) || 0) / 10) * 10;
-    const label = tens === 0 ? 'Single digits' : `${tens}s`;
+    // A player with no number yet sorts last; filing that player under
+    // "Single digits" would say they wear one.
+    const label = !p.number.trim() ? 'Numbers to come' : tens === 0 ? 'Single digits' : `${tens}s`;
     const last = groups[groups.length - 1];
     if (last?.label === label) last.players.push(p);
     else groups.push({ label, players: [p] });

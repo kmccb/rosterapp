@@ -150,7 +150,12 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
   const [season, setSeason] = useState<SchoolSeason | null>(null);
   const [failed, setFailed] = useState(false);
   const [roster, setRoster] = useState<SchoolRoster | null>(null);
-  const [tab, setTab] = useState<SchoolTab>('lookup');
+  const [chosenTab, setTab] = useState<SchoolTab>('lookup');
+  // A team whose numbers are not given out yet (a freshman list early in the
+  // season) has nothing for the keypad to find, so it opens on Team and the
+  // Lookup tab stays away until the numbers arrive.
+  const unnumbered = !!roster && roster.players.length > 0 && !roster.players.some((p) => p.number.trim());
+  const tab: SchoolTab = unnumbered && chosenTab === 'lookup' ? 'team' : chosenTab;
   // The player whose card is open. It is drawn over the page rather than in
   // place of the tab, so the tab underneath keeps its search, its filters and
   // where it was scrolled to, and Back returns to exactly that. A change of
@@ -966,7 +971,7 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
 
       {roster && (
         <nav className="tabs oh-school-tabs" aria-label="Sections">
-          {[...SCHOOL_TABS, ...(statTotals ? [STATS_TAB] : []), ...(conference || region ? [LEAGUE_TAB] : [])].map((t) => (
+          {[...SCHOOL_TABS.filter((t) => !(unnumbered && t.id === 'lookup')), ...(statTotals ? [STATS_TAB] : []), ...(conference || region ? [LEAGUE_TAB] : [])].map((t) => (
             <button
               key={t.id}
               type="button"
