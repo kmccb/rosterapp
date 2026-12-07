@@ -1547,3 +1547,39 @@ html[data-oh-mode='light'] .form-chip {
 .mg-visit-bar.is-today {
   background: var(--mg-primary);
 }
+
+/*
+ * Under the school's line on a sport page: the way back to the hub on the
+ * left, and which team this is on the right, in the hub's own condensed face
+ * so the name reads as the band the reader just tapped.
+ */
+.oh-sport-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0 4px;
+}
+
+.oh-sport-back {
+  flex: none;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.oh-sport-name {
+  min-width: 0;
+  margin: 0;
+  font-family: 'Anton', 'Arial Narrow', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: right;
+  text-transform: uppercase;
+}
