@@ -11,7 +11,7 @@ import { averageLabel, dayLabel, loadRegion, type RegionTable } from './regions'
 import { PlayerSheet } from './PlayerSheet';
 import { StatsTab } from './StatsTab';
 import { ScheduleTab } from './ScheduleTab';
-import { pastedGames } from './scheduleView';
+import { asFixtures, nextFixture, nextGameNote, pastedGames, type Fixture } from './scheduleView';
 import { loadScores, withScores, type ScoresFile } from './scores';
 import { weeksFrom } from '../maxpreps/weeks';
 import { playerKey } from '../stats/statsMatch';
@@ -307,6 +307,35 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
   // stays null: "couldn't ask" is not an empty list.
   const liveSports = useMemo(() => live?.map((s) => s.trim().toLowerCase()) ?? null, [live]);
 
+  // Each sport's next game, for the hub's rows. Football's is the directory's;
+  // any other sport's comes from its own schedule, asked for through the same
+  // door its page uses, so the answer is kept and the page opens on it warm.
+  // Only while the hub is the screen: a sport page has no use for the rest.
+  const [hubNext, setHubNext] = useState<Record<string, Fixture>>({});
+  useEffect(() => {
+    setHubNext({});
+    if (sport !== null || tiles.length < 2) return;
+    let current = true;
+    const found = (s: string, games: SchoolGame[]) => {
+      const next = nextFixture(asFixtures(games), new Date());
+      if (current) setHubNext((was) => (next ? { ...was, [s]: next } : was));
+    };
+    for (const s of tiles) {
+      if (s === 'football') {
+        if (season) found(s, season.games);
+      } else if (liveSports?.includes(s)) {
+        loadSchoolRoster(slug, s)
+          .then((r) => r?.schedule?.length && found(s, pastedGames(r.schedule)))
+          .catch(() => {
+            /* a row with no next game keeps its season note */
+          });
+      }
+    }
+    return () => {
+      current = false;
+    };
+  }, [slug, sport, tiles, liveSports, season]);
+
   // Which sport the reader lands on. One tile is not a choice — go straight
   // in; that is the whole state of the site today and must stay invisible.
   // Otherwise the sport they opened last, if the school still sells it, and
@@ -327,7 +356,12 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
     // A roster failure — no signal, no live roster, whatever — must never
     // block the season above it. That's the one thing every school gets.
     setRoster(null);
-    setTab('lookup');
+    // Football opens on the keypad, because in the stands the question is who
+    // just made that tackle. Any other sport opens on its schedule — a gym
+    // is small enough to read a name off a shirt, and what a parent opens the
+    // page for mid-week is when and where the next game is. A sport with no
+    // schedule pasted falls back to the keypad once its roster says so.
+    setTab(sport && sport !== 'football' ? 'schedule' : 'lookup');
     // Football is asked for even when the live list is unknown, because that
     // is exactly what the page did before the hub existed. A known-empty list
     // is a different answer: this school sells nothing, so nothing is fetched.
@@ -344,6 +378,7 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
         .then((r) => {
           if (current) {
             setRoster(r);
+            if (sport !== 'football' && !r?.schedule?.length) setTab('lookup');
             setRosterFetch('done');
           }
         })
@@ -843,7 +878,9 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
               <SportGlyph sport={s} className="oh-hub-glyph" />
               <span className="oh-hub-row-text">
                 <span className="oh-hub-sport">{sportLabel(s)}</span>
-                <span className="oh-hub-note">{seasonNote(s, now)}</span>
+                <span className="oh-hub-note">
+                  {hubNext[s] ? `Next · ${nextGameNote(hubNext[s], now)}` : seasonNote(s, now)}
+                </span>
               </span>
             </button>
           ))}
@@ -946,17 +983,25 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
   // Leaving by this row forgets the sport as well as closing it — otherwise
   // the next visit would warp straight back past the hub the reader just
   // asked to see.
-  const back = tiles.length >= 2 && (
-    <button
-      type="button"
-      className="fixture-row is-plain"
-      onClick={() => {
-        rememberSport(slug, null);
-        setSport(null);
-      }}
-    >
-      <span className="fixture-team">‹ All sports</span>
-    </button>
+  //
+  // The sport's own name rides on the same line. With three basketball teams
+  // behind one hub, every page under it looks alike — same players' school,
+  // same colours, same tabs — and the name is the only thing saying whether
+  // this is varsity or the freshmen.
+  const back = tiles.length >= 2 && sport && (
+    <div className="oh-sport-bar">
+      <button
+        type="button"
+        className="oh-sport-back"
+        onClick={() => {
+          rememberSport(slug, null);
+          setSport(null);
+        }}
+      >
+        ‹ All sports
+      </button>
+      <h2 className="oh-sport-name">{sportLabel(sport)}</h2>
+    </div>
   );
 
   const head = (

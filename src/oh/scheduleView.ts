@@ -178,3 +178,31 @@ export const forecastFor = (
   weather: FixtureWeather | null,
   game: Fixture | undefined,
 ): FixtureWeather | null => (weather && game && weather.date === game.date ? weather : null);
+
+/*
+ * The one line a hub row gives its sport's next game: when, who, and the tip
+ * time where one was printed. "Today" and "Tomorrow" are counted by the
+ * calendar, as the Next up card counts its sleeps; anything further off is a
+ * short date. Days, dates and times are all read in Eastern, where every game
+ * here is played, so a phone set to another zone still agrees with the gym.
+ */
+export function nextGameNote(game: Fixture, now: Date): string {
+  const at = new Date(game.kickoff ?? `${game.date}T12:00:00`);
+  const day = (d: Date) => Date.parse(d.toLocaleDateString('en-CA', { timeZone: 'America/New_York' }));
+  const days = Math.round((day(at) - day(now)) / 86400000);
+  const when =
+    days === 0
+      ? 'Today'
+      : days === 1
+        ? 'Tomorrow'
+        : at.toLocaleDateString('en-US', {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+            timeZone: 'America/New_York',
+          });
+  const time = game.timeKnown
+    ? at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
+    : '';
+  return [when, `${game.home ? 'vs' : 'at'} ${game.opponent}`, time].filter(Boolean).join(' · ');
+}

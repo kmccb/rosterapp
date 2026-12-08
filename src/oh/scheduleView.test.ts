@@ -8,6 +8,7 @@ import {
   forecastFor,
   meetingsLine,
   meetingsWith,
+  nextGameNote,
   nextFixture,
   pastedGames,
   recordOf,
@@ -239,5 +240,26 @@ describe('pastedGames', () => {
       ['Played', ['Canfield', 'Cardinal Mooney']],
     ]);
     expect(recordOf(asFixtures(pastedGames(rows)))).toMatchObject({ won: 1, lost: 0, played: 1 });
+  });
+});
+
+describe('nextGameNote', () => {
+  const fixtureOf = (rows: Parameters<typeof pastedGames>[0]) => asFixtures(pastedGames(rows));
+  const at = (iso: string) => new Date(iso);
+
+  it('names the day, the opponent and the tip time', () => {
+    const [g] = fixtureOf([{ date: '2026-12-15', opponent: 'Struthers', home: false, time: '5:00 PM' }]);
+    expect(nextGameNote(g, at('2026-12-07T15:00:00-05:00'))).toBe('Tue, Dec 15 · at Struthers · 5:00 PM');
+  });
+
+  it('says Today and Tomorrow, as the Next up card counts them', () => {
+    const [g] = fixtureOf([{ date: '2026-12-08', opponent: 'Canfield', home: true, time: '7:30 PM' }]);
+    expect(nextGameNote(g, at('2026-12-08T09:00:00-05:00'))).toBe('Today · vs Canfield · 7:30 PM');
+    expect(nextGameNote(g, at('2026-12-07T09:00:00-05:00'))).toBe('Tomorrow · vs Canfield · 7:30 PM');
+  });
+
+  it('leaves the time off when none was printed', () => {
+    const [g] = fixtureOf([{ date: '2026-12-15', opponent: 'Struthers', home: false }]);
+    expect(nextGameNote(g, at('2026-12-07T15:00:00-05:00'))).toBe('Tue, Dec 15 · at Struthers');
   });
 });
