@@ -1085,6 +1085,9 @@ img.oh-hub-crest {
 .oh-hub-body {
   flex: 1;
   min-height: 0;
+  /* The footer that once sat under the sports carried the home-bar inset;
+     with it gone the last row has to clear the bar itself. */
+  padding-bottom: env(safe-area-inset-bottom);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   display: flex;
@@ -1229,41 +1232,6 @@ img.oh-hub-crest {
   z-index: 1;
   color: var(--text);
   opacity: 0.78;
-}
-
-/* The way out, and the notice. Both on one row: the footer is chrome, and the
-   less height it takes the more the sports get. */
-.oh-hub-foot {
-  flex: none;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
-  background: var(--chrome);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.oh-hub-change {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text);
-  /* Without this the button wears Chrome's own button font — Arial next to the
-     system-ui everything else on the hub is set in. The bands say `font:
-     inherit` for the same reason. */
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.oh-hub-privacy {
-  flex: none;
-  color: var(--accent);
-  font-size: 13px;
 }
 
 /*
