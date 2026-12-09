@@ -17,6 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchSeason } from './lib/ohio-state.mjs';
 import { directory, seasonsBySchool } from '../src/ohio/stateModel.ts';
+import { emptySeason, outOfStateSchool, withOutOfState } from '../src/ohio/beyondOhio.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public', 'oh');
@@ -47,8 +48,20 @@ const previousIndex = async () => {
 const { games, weeks, failed } = await fetchSeason(year);
 console.log(`  fetched ${weeks.length}/${weeks.length + failed.length} weeks, ${games.length} games`);
 
-const schools = directory(games);
+/*
+ * Paying schools from over the border are never on Ohio's scoreboards, so the
+ * index this run builds would lose them. They are added back from the
+ * committed list, each with an empty season (see src/ohio/beyondOhio.ts).
+ * They are counted on top of the Ohio schools, so the shrink guard below still
+ * measures Ohio against Ohio-plus-them — they only make it a little stricter.
+ */
+const extra = JSON.parse(await readFile(join(root, 'out-of-state-schools.json'), 'utf8')).schools;
+const schools = withOutOfState(directory(games), extra);
 const seasons = seasonsBySchool(games);
+for (const e of extra) {
+  const school = outOfStateSchool(e);
+  if (!seasons.has(school.slug)) seasons.set(school.slug, emptySeason(school));
+}
 const { schools: before, games: beforeGames } = await previousIndex();
 
 /*
