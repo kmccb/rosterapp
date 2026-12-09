@@ -28,7 +28,7 @@ import type { ParsedStatRow, StatCategory } from '../stats/statsParse';
 export type Snapshot = { games: number; rows: ParsedStatRow[] };
 
 /** The numbers in each category that add up game to game. Everything else is derived or a maximum. */
-const COUNTING: Record<StatCategory, string[]> = {
+const FOOTBALL_COUNTING: Record<StatCategory, string[]> = {
   passing: ['cmp', 'att', 'yds', 'td', 'int'],
   rushing: ['carries', 'yds', 'td'],
   receiving: ['rec', 'yds', 'td'],
@@ -39,10 +39,25 @@ const COUNTING: Record<StatCategory, string[]> = {
   puntReturn: ['returns', 'yds', 'td'],
 };
 
+/*
+ * Basketball's, by the same rule. These categories are not src/stats' — that
+ * module is the root app's, and Poland must not change — so they live here and
+ * in src/oh/hoopsStats.ts, which names and prints them. A basketball row
+ * carries its category in ParsedStatRow's `category` all the same: nothing in
+ * the football code looks a category up without falling back.
+ */
+export const HOOPS_COUNTING = {
+  hoopsScoring: ['pts', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta'],
+  hoopsRebounds: ['reb', 'oreb'],
+  hoopsPlay: ['ast', 'stl', 'blk'],
+} as const satisfies Record<string, readonly string[]>;
+
+const COUNTING: Record<string, readonly string[]> = { ...FOOTBALL_COUNTING, ...HOOPS_COUNTING };
+
 const round = (n: number): number => Math.round(n * 100) / 100;
 
 /** The derived numbers the card prints, worked out again from a week's own counts. */
-const derive = (category: StatCategory, v: Record<string, number>): Record<string, number> => {
+const derive = (category: string, v: Record<string, number>): Record<string, number> => {
   const out = { ...v };
   // Every counting field is present by now (see `difference`), but a ratio is
   // only worth printing over something: three carries for nothing is 0.0 a
@@ -68,7 +83,7 @@ const book = (rows: ParsedStatRow[]): Book => {
   for (const row of rows) {
     const key = `${row.name}\u0000${row.category}`;
     const entry = out.get(key) ?? { name: row.name, number: row.number, category: row.category, values: {} };
-    for (const field of COUNTING[row.category]) {
+    for (const field of COUNTING[row.category] ?? []) {
       const n = row.values[field];
       if (typeof n === 'number' && Number.isFinite(n)) entry.values[field] = (entry.values[field] ?? 0) + n;
     }
@@ -104,7 +119,7 @@ export function difference(before: ParsedStatRow[], after: ParsedStatRow[], game
   for (const [key, now] of book(after)) {
     if (!named.has(now.name) && (playedFor.get(now.name) ?? 0) > gamesBetween) continue;
     const then = was.get(key)?.values ?? {};
-    const deltas = COUNTING[now.category].map((field) => [field, round((now.values[field] ?? 0) - (then[field] ?? 0))] as const);
+    const deltas = (COUNTING[now.category] ?? []).map((field) => [field, round((now.values[field] ?? 0) - (then[field] ?? 0))] as const);
     if (deltas.every(([, d]) => d === 0)) continue;
     // Only fields the source prints for this category: a punter has no
     // in-20 column in some years, and an invented zero would be a claim.

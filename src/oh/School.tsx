@@ -553,8 +553,15 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
    * disagree about whose numbers are whose.
    */
   const weeks = useMemo(() => {
-    if (!roster || !teamStats?.snapshots.length || sport !== 'football') return [];
-    const scored = (season?.games ?? [])
+    if (!roster || !teamStats?.snapshots.length || !sport) return [];
+    // Football's games are the directory's; any other sport's are the schedule
+    // that was pasted or linked for it, with the finals MaxPreps has for it —
+    // the same rows its Schedule tab draws.
+    const games =
+      sport === 'football'
+        ? (season?.games ?? [])
+        : pastedGames(withScores(roster.schedule ?? [], scores?.games ?? []));
+    const scored = games
       .filter((g) => g.result)
       .sort((a, b) => a.date.localeCompare(b.date))
       .map((g) => ({ date: g.date, opponent: g.opponent }));
@@ -568,7 +575,7 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
       week,
       byPlayer: matchTeamStats(week.rows, roster.players),
     }));
-  }, [roster, teamStats, season, sport]);
+  }, [roster, teamStats, season, sport, scores]);
 
   // Only a school with season stats has a card worth opening; the rest keep
   // their rows as the plain lists they always were.

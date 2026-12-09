@@ -21,8 +21,10 @@
  * a season of invented stats for the invented football squad, in exactly the
  * shape scripts/maxpreps.mjs commits for a real school — so the Stats tab, the
  * season line on Lookup and the player card's week by week all draw on the
- * demo the way they draw on a paid page. Every number is made up here; the file
- * says so in its `source`.
+ * demo the way they draw on a paid page — and, once basketball has tipped off,
+ * public/oh/stats/millbrook-demo-basketball.json, the same for basketball, in
+ * the categories src/oh/hoopsStats.ts prints. Every number is made up here; the
+ * file says so in its `source`.
  *
  * Run by hand — `node scripts/build-demo.mjs` — then commit public/oh/demo.json
  * and the stats file.
@@ -602,32 +604,59 @@ const VOLLEYBALL_SCHEDULE = autumnSchedule(
 
 /*
  * Basketball: Tuesdays and Fridays from the Friday after Thanksgiving, the
- * conference twice over with two non-league games, all fixtures — the hub says
- * "Starts in November", and the page under it agrees.
+ * conference twice over with two non-league games.
+ *
+ * In its months, once that Friday has been, it is the season as it falls:
+ * every game before today has its final, and the player card has a week for
+ * each (the stats further down are played from these same scores). Before
+ * then — out of season, or a run in November ahead of the tip — it is all
+ * fixtures, from the next 27 November, or from a fortnight ahead when that
+ * would land outside its months; the hub says "Starts in November" or
+ * "In season", and the page under it agrees.
  */
 const WINTER_MONTHS = SPORT_MONTHS.basketball;
-const tipOff = seasonStart(11, 27, WINTER_MONTHS);
+const BASKETBALL_LIVE = liveNow('basketball');
+
+/** The Friday after the fourth Thursday of November. */
+const thanksgivingFriday = (year) => {
+  const first = new Date(Date.UTC(year, 10, 1));
+  const thursday = 1 + ((4 - first.getUTCDay() + 7) % 7) + 21;
+  return new Date(Date.UTC(year, 10, thursday + 1));
+};
+const realTip = thanksgivingFriday(TODAY.getUTCFullYear() - (MONTH_NOW >= 11 ? 0 : 1));
+const BASKETBALL_PLAYING = BASKETBALL_LIVE && realTip < TODAY;
+const tipOff = BASKETBALL_PLAYING ? realTip : seasonStart(11, 27, WINTER_MONTHS);
 const hoops = (n) => iso(addDays(tipOff, n));
 const BB_TIME = '7:30 PM';
 
-const BASKETBALL_SCHEDULE = [
-  row(hoops(0), 'Kirkwood Prep', true, BB_TIME),
-  row(hoops(4), ASHCOMBE, false, BB_TIME),
-  row(hoops(7), BELLHAVEN, true, BB_TIME),
-  row(hoops(11), CEDAR_RIDGE, false, BB_TIME),
-  row(hoops(14), ELMBROOK, true, BB_TIME),
-  row(hoops(21), MARLOW, false, BB_TIME),
-  row(hoops(25), 'Twin Lakes', true, BB_TIME),
-  row(hoops(39), 'Harmony Ridge', true, BB_TIME),
-  row(hoops(42), ASHCOMBE, true, BB_TIME),
-  row(hoops(46), BELLHAVEN, false, BB_TIME),
-  row(hoops(49), CEDAR_RIDGE, true, BB_TIME),
-  row(hoops(53), ELMBROOK, false, BB_TIME),
-  row(hoops(56), MARLOW, true, BB_TIME),
-  row(hoops(63), 'Pinecrest Academy', false, BB_TIME),
-  row(hoops(67), 'Stonebridge Central', true, BB_TIME),
-  row(hoops(70), 'Twin Lakes', false, BB_TIME),
+/*
+ * Every game's final, chosen like football's: Millbrook wins most, not all —
+ * eleven and five — and by basketball's margins. Only a game already played
+ * prints it.
+ */
+const BASKETBALL_GAMES = [
+  [0, 'Kirkwood Prep', true, 58, 51],
+  [4, ASHCOMBE, false, 61, 49],
+  [7, BELLHAVEN, true, 47, 52],
+  [11, CEDAR_RIDGE, false, 66, 54],
+  [14, ELMBROOK, true, 55, 53],
+  [21, MARLOW, false, 49, 57],
+  [25, 'Twin Lakes', true, 63, 45],
+  [39, 'Harmony Ridge', true, 52, 50],
+  [42, ASHCOMBE, true, 70, 58],
+  [46, BELLHAVEN, false, 44, 48],
+  [49, CEDAR_RIDGE, true, 59, 47],
+  [53, ELMBROOK, false, 51, 56],
+  [56, MARLOW, true, 62, 60],
+  [63, 'Pinecrest Academy', false, 57, 43],
+  [67, 'Stonebridge Central', true, 48, 55],
+  [70, 'Twin Lakes', false, 64, 52],
 ];
+const TODAY_DATE = iso(TODAY);
+const BASKETBALL_SCHEDULE = BASKETBALL_GAMES.map(([day, opponent, home, us, them]) => {
+  const date = hoops(day);
+  return row(date, opponent, home, BB_TIME, BASKETBALL_PLAYING && date < TODAY_DATE ? { us, them } : undefined);
+});
 
 /** Ids have to be unique and stable; nothing reads them but React's keys. */
 const withIds = (sport, players) =>
@@ -1177,6 +1206,206 @@ if (statFaults.length) {
   throw new Error('the sample stats do not describe the season the demo played');
 }
 
+// --------------------------------------------------------- basketball stats
+
+/*
+ * A season of basketball stats for the invented squad, game by game, made the
+ * way football's are and for football's reasons: the card subtracts one copy
+ * of the totals from the next to show a game, so the copies are running sums
+ * of real games, and the points add up to the finals on the schedule.
+ *
+ * Its own seed, so adding basketball changed nothing in football's file.
+ */
+const hrand = seeded(1127);
+const hbetween = (lo, hi) => lo + Math.floor(hrand() * (hi - lo + 1));
+const hpick = (weights) => {
+  const total = weights.reduce((s, [, w]) => s + w, 0);
+  let r = hrand() * total;
+  for (const [who, w] of weights) {
+    r -= w;
+    if (r < 0) return who;
+  }
+  return weights[weights.length - 1][0];
+};
+
+/*
+ * Who does what, by jersey: a share of the shots, how many of them are
+ * threes, free-throw touch, and weights for rebounds, assists, steals and
+ * blocks. Guards shoot from outside and pass; the bigs rebound and block.
+ */
+const HOOPS_ROLES = {
+  3: { shots: 14, three: 0.45, ft: 0.8, reb: 2, ast: 6, stl: 3, blk: 0 },
+  4: { shots: 16, three: 0.5, ft: 0.82, reb: 2, ast: 4, stl: 2, blk: 0 },
+  5: { shots: 8, three: 0.4, ft: 0.7, reb: 2, ast: 3, stl: 2, blk: 0 },
+  10: { shots: 6, three: 0.35, ft: 0.68, reb: 2, ast: 3, stl: 1, blk: 0 },
+  11: { shots: 10, three: 0.25, ft: 0.7, reb: 5, ast: 2, stl: 1, blk: 1 },
+  13: { shots: 4, three: 0.55, ft: 0.75, reb: 1, ast: 1, stl: 1, blk: 0 },
+  20: { shots: 15, three: 0.15, ft: 0.66, reb: 8, ast: 2, stl: 1, blk: 2 },
+  21: { shots: 6, three: 0.1, ft: 0.6, reb: 5, ast: 1, stl: 1, blk: 1 },
+  23: { shots: 3, three: 0.2, ft: 0.6, reb: 3, ast: 1, stl: 0.5, blk: 0.5 },
+  30: { shots: 12, three: 0, ft: 0.58, reb: 10, ast: 1, stl: 0.5, blk: 4 },
+  32: { shots: 4, three: 0.1, ft: 0.62, reb: 4, ast: 0.5, stl: 0.5, blk: 1 },
+  44: { shots: 3, three: 0, ft: 0.55, reb: 4, ast: 0.5, stl: 0.3, blk: 2 },
+};
+const hoopsRoster = new Map(BASKETBALL.map((p) => [p.number, p]));
+for (const n of Object.keys(HOOPS_ROLES)) {
+  if (!hoopsRoster.has(n)) throw new Error(`#${n} is not on the basketball roster`);
+}
+const weightsOf = (field) => Object.entries(HOOPS_ROLES).map(([n, r]) => [n, r[field]]).filter(([, w]) => w > 0);
+const SHOOTERS = weightsOf('shots');
+const BOARDS = weightsOf('reb');
+const PASSERS = weightsOf('ast');
+const THIEVES = weightsOf('stl');
+const BLOCKERS = weightsOf('blk');
+
+/* The counting fields, the same table src/maxpreps/weeks.ts subtracts with (HOOPS_COUNTING). */
+const HOOPS_FIELDS = {
+  hoopsScoring: ['pts', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta'],
+  hoopsRebounds: ['reb', 'oreb'],
+  hoopsPlay: ['ast', 'stl', 'blk'],
+};
+
+/** One game's box score: every player's counts, shots taken until the points are Millbrook's final. */
+function playHoops(us) {
+  const box = new Map(
+    BASKETBALL.map((p) => [p.number, Object.fromEntries(Object.values(HOOPS_FIELDS).flat().map((f) => [f, 0]))]),
+  );
+  const assist = (shooter) => {
+    if (hrand() >= 0.55) return;
+    const passer = hpick(PASSERS.filter(([n]) => n !== shooter));
+    box.get(passer).ast += 1;
+  };
+  let left = us;
+  for (let guard = 0; left > 0; guard++) {
+    if (guard > 5000) throw new Error('a basketball game would not finish');
+    const who = hpick(SHOOTERS);
+    const p = box.get(who);
+    const role = HOOPS_ROLES[who];
+    // To the line now and then, and always for a last single point.
+    if (left === 1 || hrand() < 0.14) {
+      const tries = left === 1 ? 1 : 2;
+      for (let t = 0; t < tries; t++) {
+        p.fta += 1;
+        if (left > 0 && hrand() < role.ft) {
+          p.ftm += 1;
+          p.pts += 1;
+          left -= 1;
+        }
+      }
+      continue;
+    }
+    if (left >= 3 && hrand() < role.three) {
+      p.fga += 1;
+      p.tpa += 1;
+      if (hrand() < 0.34) {
+        p.fgm += 1;
+        p.tpm += 1;
+        p.pts += 3;
+        left -= 3;
+        assist(who);
+      }
+    } else {
+      p.fga += 1;
+      if (hrand() < 0.48) {
+        p.fgm += 1;
+        p.pts += 2;
+        left -= 2;
+        assist(who);
+      }
+    }
+  }
+  for (let i = hbetween(27, 37); i > 0; i--) {
+    const p = box.get(hpick(BOARDS));
+    p.reb += 1;
+    if (hrand() < 0.27) p.oreb += 1;
+  }
+  for (let i = hbetween(3, 9); i > 0; i--) box.get(hpick(THIEVES)).stl += 1;
+  for (let i = hbetween(1, 5); i > 0; i--) box.get(hpick(BLOCKERS)).blk += 1;
+  return box;
+}
+
+/*
+ * The totals after some games, as rows: one per player per category he has
+ * done anything in. `games` is games played — every player on this roster
+ * plays every game — so the season line's per-game averages are honest.
+ */
+function hoopsTotalsAfter(boxes) {
+  const rows = [];
+  for (const [category, fields] of Object.entries(HOOPS_FIELDS)) {
+    for (const p of BASKETBALL) {
+      const values = { games: boxes.length };
+      for (const f of fields) values[f] = boxes.reduce((s, b) => s + b.get(p.number)[f], 0);
+      const tried = category === 'hoopsScoring' ? values.fga + values.fta : fields.reduce((s, f) => s + values[f], 0);
+      if (!tried) continue;
+      rows.push({ name: `${p.firstName} ${p.lastName}`, number: p.number, category, values });
+    }
+  }
+  return rows;
+}
+
+const hoopsPlayed = BASKETBALL_SCHEDULE.filter((r) => r.score).sort((a, b) => a.date.localeCompare(b.date));
+const hoopsBoxes = hoopsPlayed.map((r) => playHoops(r.score.us));
+const hoopsSnapshots = hoopsBoxes.map((_, i) => ({ games: i + 1, rows: hoopsTotalsAfter(hoopsBoxes.slice(0, i + 1)) }));
+const HOOPS_STATS_PATH = `public/oh/stats/${SLUG}-basketball.json`;
+const hoopsStats = hoopsPlayed.length
+  ? {
+      slug: SLUG,
+      sport: 'basketball',
+      source: 'a sample season',
+      updated: '',
+      games: hoopsPlayed.length,
+      rows: hoopsSnapshots[hoopsSnapshots.length - 1].rows,
+      snapshots: hoopsSnapshots,
+    }
+  : null;
+
+/*
+ * The fifth check, on basketball's stats, by football's rules: every row is
+ * somebody on the basketball roster by the name and number the page matches
+ * on; there is a copy for every game played and the last is the totals; no
+ * counting number ever goes down; and the points in each game are that game's
+ * final on the schedule.
+ */
+const hoopsFaults = [];
+if (hoopsStats) {
+  for (const r of [...hoopsStats.rows, ...hoopsStats.snapshots.flatMap((s) => s.rows)]) {
+    const p = hoopsRoster.get(r.number);
+    if (!p || `${p.firstName} ${p.lastName}` !== r.name) hoopsFaults.push(`${r.name} #${r.number} is not on the basketball roster`);
+    if (!HOOPS_FIELDS[r.category]) hoopsFaults.push(`${r.category} is not a basketball category`);
+    if (!Object.values(r.values).every((n) => Number.isInteger(n) && n >= 0)) hoopsFaults.push(`${r.name} has a number that is not a count`);
+  }
+  hoopsStats.snapshots.forEach((s, i) => {
+    if (s.games !== i + 1) hoopsFaults.push(`copy ${i} is not after game ${i + 1}`);
+  });
+  hoopsBoxes.forEach((box, i) => {
+    const pts = [...box.values()].reduce((s, v) => s + v.pts, 0);
+    if (pts !== hoopsPlayed[i].score.us) hoopsFaults.push(`game ${i + 1} scores ${pts}, the final says ${hoopsPlayed[i].score.us}`);
+    for (const v of box.values()) {
+      if (v.fgm > v.fga || v.tpm > v.tpa || v.ftm > v.fta || v.tpm > v.fgm || v.oreb > v.reb) {
+        hoopsFaults.push(`game ${i + 1} has more made than tried`);
+      }
+    }
+  });
+  const key = (r) => `${r.name}\u0000${r.category}`;
+  for (let i = 1; i < hoopsSnapshots.length; i++) {
+    const before = new Map(hoopsSnapshots[i - 1].rows.map((r) => [key(r), r]));
+    for (const r of hoopsSnapshots[i].rows) {
+      const was = before.get(key(r));
+      if (!was) continue;
+      for (const f of HOOPS_FIELDS[r.category]) {
+        if (r.values[f] < was.values[f]) hoopsFaults.push(`${r.name}'s ${f} goes down after game ${i + 1}`);
+      }
+    }
+    for (const r of before.values()) {
+      if (!hoopsSnapshots[i].rows.some((o) => key(o) === key(r))) hoopsFaults.push(`${r.name} drops out of ${r.category}`);
+    }
+  }
+}
+if (hoopsFaults.length) {
+  for (const f of hoopsFaults) console.error(`  ${f}`);
+  throw new Error('the sample basketball stats do not describe the games the demo played');
+}
+
 // ------------------------------------------------------------------ writing
 
 const out = join(root, 'public/oh/demo.json');
@@ -1189,6 +1418,14 @@ if (stats) {
   writeFileSync(statsOut, `${JSON.stringify(stats, null, 1)}\n`);
 } else {
   rmSync(statsOut, { force: true });
+}
+
+const hoopsOut = join(root, HOOPS_STATS_PATH);
+if (hoopsStats) {
+  mkdirSync(dirname(hoopsOut), { recursive: true });
+  writeFileSync(hoopsOut, `${JSON.stringify(hoopsStats, null, 1)}\n`);
+} else {
+  rmSync(hoopsOut, { force: true });
 }
 
 const kb = (n) => `${(n / 1024).toFixed(1)} kB`;
@@ -1214,6 +1451,11 @@ console.log(
   stats
     ? `  stats: ${stats.rows.length} rows over ${stats.games} games, ${stats.snapshots.length} copies, ${kb(statSize(stats))} → ${STATS_PATH}`
     : `  stats: none, nothing played yet (${STATS_PATH} removed)`,
+);
+console.log(
+  hoopsStats
+    ? `  basketball stats: ${hoopsStats.rows.length} rows over ${hoopsStats.games} games, ${kb(statSize(hoopsStats))} → ${HOOPS_STATS_PATH}`
+    : `  basketball stats: none, nothing played yet (${HOOPS_STATS_PATH} removed)`,
 );
 /*
  * What the page does with this file from here on: src/oh/demo.ts moves a

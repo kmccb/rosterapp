@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import type { Week } from '../maxpreps/weeks';
 import { gameLabel } from '../stats/leaders';
 import type { PlayerStats } from '../stats/statsMatch';
-import { summarise } from '../stats/statsFormat';
 import { gradeLong } from './grade';
+import { statLines } from './hoopsStats';
 import { formatHeight, formatWeight, fullName, type Player } from '../types';
 
 /** A week as the card prints it: its name, and what this player did in it. */
@@ -17,7 +17,7 @@ export const weekLabel = (week: Week): string => {
 };
 
 const Lines = ({ stats }: { stats: PlayerStats | undefined }): ReactNode =>
-  summarise(stats).map((l) => (
+  statLines(stats).map((l) => (
     <div className="lg-game" key={l.category}>
       <span className="lg-side">{l.label}</span>
       <span className="lg-score">{l.parts.join(' · ')}</span>
@@ -50,8 +50,8 @@ export function PlayerSheet({
     .filter(Boolean)
     .join(' · ');
   const body = [formatHeight(player.heightIn), formatWeight(player.weightLb)].filter(Boolean).join(' · ');
-  const seasonLines = summarise(season);
-  const played = weeks.filter((w) => summarise(w.stats).length > 0).reverse();
+  const seasonLines = statLines(season);
+  const played = weeks.filter((w) => statLines(w.stats).length > 0).reverse();
   // The stretch before tracking began is the season itself until a game has
   // been tracked; printed under its own heading it would only repeat it.
   const tracked = played.some((w) => !w.week.beforeTracking);

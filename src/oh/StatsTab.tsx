@@ -2,15 +2,22 @@ import { useMemo, useState } from 'react';
 import { bySide, leaders, type Side } from '../stats/leaders';
 import type { PlayerStats } from '../stats/statsMatch';
 import type { Player } from '../types';
+import { hoopsLeaders, hoopsPlayers, isHoops } from './hoopsStats';
 import { updatedLabel } from './teamStats';
 
-type Segment = 'leaders' | Side;
+type Segment = 'leaders' | Side | 'players';
 
 const SEGMENTS: Array<{ id: Segment; label: string }> = [
   { id: 'leaders', label: 'Leaders' },
   { id: 'offense', label: 'Offense' },
   { id: 'defense', label: 'Defense' },
   { id: 'special', label: 'Special' },
+];
+
+/* Basketball has no sides of the ball: the leaders, then everybody. */
+const HOOPS_SEGMENTS: Array<{ id: Segment; label: string }> = [
+  { id: 'leaders', label: 'Leaders' },
+  { id: 'players', label: 'Players' },
 ];
 
 /**
@@ -38,12 +45,20 @@ export function StatsTab({
   onSelect: (key: string) => void;
 }) {
   const [segment, setSegment] = useState<Segment>('leaders');
+  const hoops = useMemo(() => isHoops(totals), [totals]);
 
-  const blocks = useMemo(() => leaders(totals, players), [totals, players]);
-  const side = useMemo(
-    () => (segment === 'leaders' ? [] : bySide(totals, players, segment)),
-    [totals, players, segment],
+  const blocks = useMemo(
+    () =>
+      hoops
+        ? hoopsLeaders(totals, players)
+        : leaders(totals, players).map((b) => ({ id: b.category, label: b.label, rows: b.rows })),
+    [hoops, totals, players],
   );
+  const side = useMemo(() => {
+    if (segment === 'leaders') return [];
+    if (segment === 'players') return hoops ? hoopsPlayers(totals, players) : [];
+    return hoops ? [] : bySide(totals, players, segment);
+  }, [hoops, totals, players, segment]);
 
   const day = updatedLabel(updated);
   const credit = [source && `Season stats from ${source}`, day && `updated ${day}`]
@@ -54,7 +69,7 @@ export function StatsTab({
     <>
       <div className="control-bar">
         <div className="seg" role="group" aria-label="What to show">
-          {SEGMENTS.map((s) => (
+          {(hoops ? HOOPS_SEGMENTS : SEGMENTS).map((s) => (
             <button
               key={s.id}
               type="button"
@@ -69,7 +84,7 @@ export function StatsTab({
 
       {segment === 'leaders' &&
         blocks.map((b) => (
-          <div key={b.category}>
+          <div key={b.id}>
             <div className="group-head">{b.label}</div>
             <div className="rows">
               {b.rows.map((r) => (
