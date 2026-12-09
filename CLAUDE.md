@@ -77,6 +77,14 @@ not a config bug — wait for the next cron. Consequences:
   → triggers deploy. `refresh.yml` (every 6h) POSTs a Cloudflare deploy hook (`CF_PAGES_DEPLOY_HOOK`
   secret) — a rebuild of the same commit that re-fetches Poland's schedule/league/weather.
   All deploys are **fail-closed** behind the guard.
+- **Out-of-state paying schools** (`out-of-state-schools.json`, `src/ohio/beyondOhio.ts`) — a
+  school from over the border is never on Ohio's scoreboards, so it is listed there by name and
+  town and `build-directory.mjs` writes it back into the index (with an empty season file) on
+  every refresh. That one entry is all the paid tier needs: panel, `?school=`, short address and
+  home-screen app work as for an Ohio school. No football schedule or scores from joeeitel, no
+  region, no history; weather from a hand-added `public/oh/geo.json` point (the geocoder is
+  Ohio-only). First one: **Neshannock (New Castle, PA)**, `neshannock-new-castle`, `/oh/neshannock`.
+  Not `/pa/` and not a `teams/` app: either would change Poland's worker or pages.
 - **Linked sheets and calendars** (new in 0008) — a roster can come from a coach's Google Sheet
   and a non-football schedule from a calendar, instead of a one-time paste. The `sync-sources`
   Edge Function runs every 15 minutes via pg_cron, reading pure code in `src/sync/` that
