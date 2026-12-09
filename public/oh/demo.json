@@ -1626,97 +1626,113 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-23",
+          "date": "2026-11-27",
           "opponent": "Kirkwood Prep",
           "home": true,
-          "time": "7:30 PM"
+          "time": "7:30 PM",
+          "score": {
+            "us": 58,
+            "them": 51
+          }
         },
         {
-          "date": "2026-12-27",
+          "date": "2026-12-01",
           "opponent": "Ashcombe",
           "home": false,
-          "time": "7:30 PM"
+          "time": "7:30 PM",
+          "score": {
+            "us": 61,
+            "them": 49
+          }
         },
         {
-          "date": "2026-12-30",
+          "date": "2026-12-04",
           "opponent": "Bellhaven",
           "home": true,
-          "time": "7:30 PM"
+          "time": "7:30 PM",
+          "score": {
+            "us": 47,
+            "them": 52
+          }
         },
         {
-          "date": "2027-01-03",
+          "date": "2026-12-08",
           "opponent": "Cedar Ridge",
           "home": false,
-          "time": "7:30 PM"
+          "time": "7:30 PM",
+          "score": {
+            "us": 66,
+            "them": 54
+          }
         },
         {
-          "date": "2027-01-06",
+          "date": "2026-12-11",
           "opponent": "Elmbrook",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-01-13",
+          "date": "2026-12-18",
           "opponent": "Marlow Central",
           "home": false,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-01-17",
+          "date": "2026-12-22",
           "opponent": "Twin Lakes",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-01-31",
+          "date": "2027-01-05",
           "opponent": "Harmony Ridge",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-03",
+          "date": "2027-01-08",
           "opponent": "Ashcombe",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-07",
+          "date": "2027-01-12",
           "opponent": "Bellhaven",
           "home": false,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-10",
+          "date": "2027-01-15",
           "opponent": "Cedar Ridge",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-14",
+          "date": "2027-01-19",
           "opponent": "Elmbrook",
           "home": false,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-17",
+          "date": "2027-01-22",
           "opponent": "Marlow Central",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-24",
+          "date": "2027-01-29",
           "opponent": "Pinecrest Academy",
           "home": false,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-02-28",
+          "date": "2027-02-02",
           "opponent": "Stonebridge Central",
           "home": true,
           "time": "7:30 PM"
         },
         {
-          "date": "2027-03-03",
+          "date": "2027-02-05",
           "opponent": "Twin Lakes",
           "home": false,
           "time": "7:30 PM"

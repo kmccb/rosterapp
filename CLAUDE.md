@@ -259,7 +259,12 @@ branch drop it.
 Its sample football stats (Stats tab, season lines, week-by-week card) are
 `public/oh/stats/millbrook-demo-football.json`, written by the same script from the season it
 plays (credited "a sample season"; out of season — December to July — football is the finished autumn, all ten games and their week by week, as a real school's page is all winter), fetched like a paid school's and never kept in the
-phone; `scripts/maxpreps.mjs`'s sweep of unnamed stats files skips the demo's own slug (read from `public/oh/demo.json`) so it survives. It was Harlow Valley (violet/gold) until 2026-10-14. It went back to fiction (PR #16) when the
+phone. **Basketball has sample stats too** (`millbrook-demo-basketball.json`, from the Friday after
+Thanksgiving, every game before the run day scored): its categories — `hoopsScoring`,
+`hoopsRebounds`, `hoopsPlay` — are not `src/stats`' (Poland's, untouchable), so their counting
+fields live in `src/maxpreps/weeks.ts` (`HOOPS_COUNTING`) and their lines, leaders and players list in
+`src/oh/hoopsStats.ts`; the card, Stats tab and weeks read either sport through `statLines`. A real
+school's basketball stats would need a MaxPreps basketball parser writing those categories; `scripts/maxpreps.mjs`'s sweep of unnamed stats files skips the demo's own slug (read from `public/oh/demo.json`) so it survives. It was Harlow Valley (violet/gold) until 2026-10-14. It went back to fiction (PR #16) when the
 marketing site at https://getroster.scottforge.ai began pointing strangers at it. It needs a
 re-run of `scripts/build-demo.mjs` by 17 November and on 1 December (`docs/selling.md`).
 

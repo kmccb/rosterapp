@@ -450,13 +450,19 @@ describe('the calendar, weeks after it was written', () => {
   it('moves each sport by its own results, and never out of its own months', async () => {
     const { demo, shiftToNow } = await asWritten();
     const basketball = rowsOf(demo, 'basketball').map((r) => r.date);
+    // Basketball played since its tip-off is moved like volleyball; written
+    // before the tip, with nothing played, it is never moved at all.
+    const hoopsPlayed = rowsOf(demo, 'basketball').some((r) => r.score);
 
     for (const when of ['2026-11-05', '2026-11-20', '2026-12-10', '2027-03-01', later(120)]) {
       const moved = shiftToNow(demo, day(when));
 
       const hoops = rowsOf(moved, 'basketball').map((r) => r.date);
-      expect(hoops, when).toEqual(basketball);
-      expect(inSeason('basketball', monthOf(hoops[0])), `${when}: opens ${hoops[0]}`).toBe(true);
+      if (!hoopsPlayed) expect(hoops, when).toEqual(basketball);
+      hoops.forEach((d, i) => {
+        expect((day(d).getTime() - day(basketball[i]).getTime()) % (7 * 86_400_000), `${when}: ${d}`).toBe(0);
+        expect(inSeason('basketball', monthOf(d)), `${when}: ${d}`).toBe(true);
+      });
 
       for (const r of rowsOf(moved, 'volleyball')) {
         expect(inSeason('volleyball', monthOf(r.date)), `${when}: ${r.date}`).toBe(true);

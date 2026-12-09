@@ -22,6 +22,7 @@ import type { Snapshot } from '../maxpreps/weeks';
 import { playerKey, type PlayerStats } from '../stats/statsMatch';
 import type { Player } from '../types';
 import { isDemo } from './demo';
+import { isHoopsCategory } from './hoopsStats';
 import { chosenSlug } from './store';
 
 export type TeamStats = {
@@ -36,8 +37,14 @@ export type TeamStats = {
 
 const KEPT = (slug: string, sport: string): string => `oh.stats.${slug}.${sport}`;
 
+/*
+ * Football's categories, or basketball's (src/oh/hoopsStats.ts). A basketball
+ * category is typed as football's union because ParsedStatRow belongs to
+ * src/stats, which the root app shares and Poland must not change; everything
+ * downstream that looks a category up falls back when it is not football's.
+ */
 const isCategory = (v: unknown): v is StatCategory =>
-  typeof v === 'string' && Object.prototype.hasOwnProperty.call(CATEGORY_LABEL, v);
+  (typeof v === 'string' && Object.prototype.hasOwnProperty.call(CATEGORY_LABEL, v)) || isHoopsCategory(v);
 
 /**
  * Junk is treated as nothing, row by row. The file is written by a script but
