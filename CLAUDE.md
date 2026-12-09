@@ -258,7 +258,7 @@ branch drop it.
 `public/oh/demo.json` — football included — so it asks the directory and the database for nothing.
 Its sample football stats (Stats tab, season lines, week-by-week card) are
 `public/oh/stats/millbrook-demo-football.json`, written by the same script from the season it
-plays (credited "a sample season"; no file out of season), fetched like a paid school's and never kept in the
+plays (credited "a sample season"; out of season — December to July — football is the finished autumn, all ten games and their week by week, as a real school's page is all winter), fetched like a paid school's and never kept in the
 phone; `scripts/maxpreps.mjs`'s sweep of unnamed stats files skips the demo's own slug (read from `public/oh/demo.json`) so it survives. It was Harlow Valley (violet/gold) until 2026-10-14. It went back to fiction (PR #16) when the
 marketing site at https://getroster.scottforge.ai began pointing strangers at it. It needs a
 re-run of `scripts/build-demo.mjs` by 17 November and on 1 December (`docs/selling.md`).

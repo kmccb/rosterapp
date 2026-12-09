@@ -342,9 +342,11 @@ describe('the committed file', () => {
       slug: string;
       seasons: Record<string, { games: Array<{ date: string; result?: unknown }> }>;
     };
+    // Football out of season is the autumn just finished, as a real school's
+    // page is all winter: every game played, every date in its own months.
     for (const g of football.seasons[football.slug].games) {
       if (inSeason('football', month)) continue;
-      expect(!!g.result, `football ${g.date}`).toBe(false);
+      expect(!!g.result, `football ${g.date}`).toBe(true);
       expect(inSeason('football', Number(g.date.slice(5, 7))), `football ${g.date}`).toBe(true);
     }
   });
@@ -485,12 +487,18 @@ describe('the calendar, weeks after it was written', () => {
   });
 
   it('carries a baked season and its forecast along together', async () => {
-    // Grafted over what the file bakes, so the dates are the test's own.
+    // Grafted over what the file bakes, so the dates are the test's own — and
+    // on an October day of the test's own, since a file written in December
+    // is out of football's months and would not move at all.
     const base = committed() as { slug: string; generatedOn: string };
-    const played = later(-1);
-    const next = later(7);
+    const written = '2026-10-02';
+    const on = (days: number) =>
+      new Date(day(written).getTime() + days * 86_400_000).toISOString().slice(0, 10);
+    const played = on(-1);
+    const next = on(7);
     const body = {
       ...base,
+      generatedOn: written,
       weather: { date: next, code: 2, tempF: 63, precipChance: 20, windMph: 9, day: false, at: `${next}T19:00` },
       seasons: {
         [base.slug]: {
@@ -503,8 +511,16 @@ describe('the calendar, weeks after it was written', () => {
         },
       },
     };
-    const { demo, shiftToNow } = await asWritten(body);
-    const moved = shiftToNow(demo, day(later(15)));
+    const mod = await load(body);
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(day(written));
+    let demo: Awaited<ReturnType<typeof mod.loadDemo>>;
+    try {
+      demo = await mod.loadDemo();
+    } finally {
+      vi.useRealTimers();
+    }
+    const moved = mod.shiftToNow(demo!, day(on(15)));
     const movedNext = moved.seasons[base.slug].games[1].date;
 
     expect(movedNext).not.toBe(next);
@@ -610,7 +626,14 @@ describe('the store, in demo mode', () => {
   });
 
   it('serves the season and the forecast from the file, and asks the directory for nothing', async () => {
-    await load(committed(), {}, { 'millbrook-demo': { date: '2026-01-01' } });
+    // A forecast grafted on, because a file written out of season has none:
+    // its football is the finished autumn, with no fixture to forecast.
+    const forecastDay = '2026-10-09';
+    const body = {
+      ...(committed() as object),
+      weather: { date: forecastDay, code: 2, tempF: 58, precipChance: 20, windMph: 9, day: false, at: `${forecastDay}T19:00` },
+    };
+    await load(body, {}, { 'millbrook-demo': { date: '2026-01-01' } });
     const { DEMO_SLUG, store } = await stores();
     localStorage.setItem('oh.school', DEMO_SLUG);
 

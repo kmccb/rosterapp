@@ -43,10 +43,11 @@
  * the autumn as next year's fixtures and starts basketball's run from a
  * fortnight ahead — and before any demo that matters.
  * `DEMO_TODAY=2027-02-10 node scripts/build-demo.mjs` shows what it writes on a
- * day of your choosing. Football is baked like the rest and is re-run with it.
+ * day of your choosing. Football is baked like the rest and is re-run with it;
+ * out of season it is the autumn just finished, every game played and its
+ * stats kept, as a real school's football page is all winter.
  * A DEMO_TODAY preview run rewrites the committed files — demo.json and the
- * stats file, which it deletes out of season — so restore them with a plain
- * run before committing.
+ * stats file — so restore them with a plain run before committing.
  */
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -277,14 +278,34 @@ const openerThisYear = (() => {
   return addDays(late, (5 - late.getUTCDay() + 7) % 7);
 })();
 const weeksIn = Math.floor((FB_ANCHOR.getTime() - openerThisYear.getTime()) / (7 * DAY)) + 1;
-const PLAYED_WEEKS = FOOTBALL_LIVE ? Math.min(9, Math.max(1, weeksIn)) : 0;
+
+/*
+ * Out of season, football is the autumn just finished — every game played,
+ * and the stats with it — not next autumn's fixtures.
+ *
+ * That is what a real paid school's football page shows all winter: the
+ * directory keeps the finished season's scores until the next one starts, and
+ * the stats file keeps its totals and week by week. The demo is there to show a
+ * prospect that page, and from December to July it is the only sport with a
+ * player card worth opening. Written as next autumn's fixtures, it had nothing
+ * played and so no stats at all.
+ *
+ * The autumn just finished is this year's from December, last year's from
+ * January to July (August is in season, so never reaches here).
+ */
+const FINISHED_OPENER = (() => {
+  const year = TODAY.getUTCFullYear() - (MONTH_NOW >= 12 ? 0 : 1);
+  const late = new Date(Date.UTC(year, 7, 21));
+  return addDays(late, (5 - late.getUTCDay() + 7) % 7);
+})();
+const PLAYED_WEEKS = FOOTBALL_LIVE ? Math.min(9, Math.max(1, weeksIn)) : TOTAL_WEEKS;
 
 /** Ten Fridays. In season, the last played week lands on the anchor; out of
- * it, week one lands on the next autumn's opening Friday and none is played. */
+ * it, they are the finished autumn's, from its opening Friday, all played. */
 const WEEKS = Array.from({ length: TOTAL_WEEKS }, (_, i) =>
   FOOTBALL_LIVE
     ? iso(addDays(FB_ANCHOR, (i - (PLAYED_WEEKS - 1)) * 7))
-    : iso(addDays(nextAutumnOpener(), i * 7)),
+    : iso(addDays(FINISHED_OPENER, i * 7)),
 );
 
 /*
@@ -416,7 +437,8 @@ MEMBERS.forEach((m, i) => {
  * naming this same day.
  */
 const NEXT_FIXTURE = WEEKS[PLAYED_WEEKS];
-const weather = {
+// A finished season has no next fixture, so no forecast.
+const weather = NEXT_FIXTURE ? {
   date: NEXT_FIXTURE,
   code: 2,
   tempF: 58,
@@ -424,7 +446,7 @@ const weather = {
   windMph: 9,
   day: false,
   at: `${NEXT_FIXTURE}T19:00`,
-};
+} : null;
 
 const row = (date, opponent, home, time, score) => ({
   date,
@@ -749,6 +771,15 @@ for (const [sport, games] of bySport) {
   const scored = games.filter(([, s]) => s).map(([d]) => d).sort();
   const ahead = games.filter(([, s]) => !s).map(([d]) => d).sort();
 
+  // Football out of season is the finished autumn, every game played and in
+  // its own months (see FINISHED_OPENER) — the one out-of-season sport that
+  // carries scores, because a real school's football page does too.
+  if (!liveNow(sport) && sport === 'football') {
+    const stray = games.map(([d]) => d).filter((d) => !months.includes(MONTH_OF(d)));
+    if (games.some(([, s]) => !s)) quarrels.push('football is out of season but its finished season has an unplayed game');
+    if (stray.length) quarrels.push(`football's finished season has a date outside its months (${stray[0]})`);
+    continue;
+  }
   if (!liveNow(sport)) {
     if (scored.length) {
       quarrels.push(`${sport} is out of season today but carries ${scored.length} results`);
@@ -1041,9 +1072,11 @@ function totalsAfter(games) {
 
 /*
  * Only the games already played, in the order they were played. Out of season
- * that is none, and then there is no stats file at all: the app reads a missing
- * file as a school with no stats yet (no Stats tab, no season lines), which is
- * what a real school's page looks like before its first game.
+ * that is the whole finished autumn. Only a season with nothing played yet —
+ * which this script no longer writes, but the guard costs nothing — has no
+ * stats file at all: the app reads a missing file as a school with no stats
+ * yet (no Stats tab, no season lines), which is what a real school's page
+ * looks like before its first game.
  */
 const playedGames = seasons[SLUG].games.filter((g) => g.result).sort((a, b) => a.week - b.week);
 const gameLines = playedGames.map((g) => playGame(g.result.us, g.result.them));

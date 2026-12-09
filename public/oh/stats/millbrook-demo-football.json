@@ -3,23 +3,23 @@
  "sport": "football",
  "source": "a sample season",
  "updated": "",
- "games": 8,
+ "games": 10,
  "rows": [
   {
    "name": "Owen Carter",
    "number": "1",
    "category": "passing",
    "values": {
-    "games": 2,
-    "cmp": 4,
-    "att": 7,
-    "yds": 36,
-    "cmpPct": 57.1,
-    "ydsPerGame": 18,
+    "games": 4,
+    "cmp": 7,
+    "att": 13,
+    "yds": 59,
+    "cmpPct": 53.8,
+    "ydsPerGame": 14.8,
     "td": 0,
     "int": 0,
     "lng": 13,
-    "rating": 71.1
+    "rating": 65.9
    }
   },
   {
@@ -27,16 +27,16 @@
    "number": "12",
    "category": "passing",
    "values": {
-    "games": 8,
-    "cmp": 82,
-    "att": 142,
-    "yds": 1124,
-    "cmpPct": 57.7,
-    "ydsPerGame": 140.5,
-    "td": 10,
-    "int": 4,
+    "games": 10,
+    "cmp": 102,
+    "att": 176,
+    "yds": 1305,
+    "cmpPct": 58,
+    "ydsPerGame": 130.5,
+    "td": 12,
+    "int": 5,
     "lng": 56,
-    "rating": 94.9
+    "rating": 92.2
    }
   },
   {
@@ -44,11 +44,11 @@
    "number": "5",
    "category": "rushing",
    "values": {
-    "games": 8,
-    "carries": 74,
-    "yds": 554,
+    "games": 10,
+    "carries": 92,
+    "yds": 688,
     "ydsPerCarry": 7.5,
-    "ydsPerGame": 69.3,
+    "ydsPerGame": 68.8,
     "lng": 61,
     "td": 1
    }
@@ -58,13 +58,13 @@
    "number": "6",
    "category": "rushing",
    "values": {
-    "games": 7,
-    "carries": 12,
-    "yds": 73,
-    "ydsPerCarry": 6.1,
-    "ydsPerGame": 10.4,
+    "games": 9,
+    "carries": 16,
+    "yds": 84,
+    "ydsPerCarry": 5.3,
+    "ydsPerGame": 9.3,
     "lng": 20,
-    "td": 0
+    "td": 1
    }
   },
   {
@@ -72,13 +72,13 @@
    "number": "9",
    "category": "rushing",
    "values": {
-    "games": 8,
-    "carries": 32,
-    "yds": 155,
-    "ydsPerCarry": 4.8,
-    "ydsPerGame": 19.4,
+    "games": 10,
+    "carries": 42,
+    "yds": 181,
+    "ydsPerCarry": 4.3,
+    "ydsPerGame": 18.1,
     "lng": 24,
-    "td": 2
+    "td": 3
    }
   },
   {
@@ -86,11 +86,11 @@
    "number": "12",
    "category": "rushing",
    "values": {
-    "games": 8,
-    "carries": 45,
-    "yds": 124,
-    "ydsPerCarry": 2.8,
-    "ydsPerGame": 15.5,
+    "games": 10,
+    "carries": 52,
+    "yds": 126,
+    "ydsPerCarry": 2.4,
+    "ydsPerGame": 12.6,
     "lng": 12,
     "td": 2
    }
@@ -100,13 +100,13 @@
    "number": "24",
    "category": "rushing",
    "values": {
-    "games": 8,
-    "carries": 151,
-    "yds": 1046,
-    "ydsPerCarry": 6.9,
-    "ydsPerGame": 130.8,
+    "games": 10,
+    "carries": 189,
+    "yds": 1281,
+    "ydsPerCarry": 6.8,
+    "ydsPerGame": 128.1,
     "lng": 64,
-    "td": 12
+    "td": 16
    }
   },
   {
@@ -114,11 +114,11 @@
    "number": "3",
    "category": "receiving",
    "values": {
-    "games": 8,
-    "rec": 28,
-    "yds": 396,
-    "ydsPerRec": 14.1,
-    "ydsPerGame": 49.5,
+    "games": 10,
+    "rec": 33,
+    "yds": 456,
+    "ydsPerRec": 13.8,
+    "ydsPerGame": 45.6,
     "lng": 56,
     "td": 4
    }
@@ -128,12 +128,12 @@
    "number": "4",
    "category": "receiving",
    "values": {
-    "games": 4,
-    "rec": 6,
-    "yds": 75,
-    "ydsPerRec": 12.5,
-    "ydsPerGame": 18.8,
-    "lng": 16,
+    "games": 5,
+    "rec": 10,
+    "yds": 111,
+    "ydsPerRec": 11.1,
+    "ydsPerGame": 22.2,
+    "lng": 17,
     "td": 1
    }
   },
@@ -142,13 +142,13 @@
    "number": "5",
    "category": "receiving",
    "values": {
-    "games": 6,
-    "rec": 7,
-    "yds": 85,
-    "ydsPerRec": 12.1,
-    "ydsPerGame": 14.2,
+    "games": 7,
+    "rec": 9,
+    "yds": 97,
+    "ydsPerRec": 10.8,
+    "ydsPerGame": 13.9,
     "lng": 16,
-    "td": 1
+    "td": 2
    }
   },
   {
@@ -156,13 +156,13 @@
    "number": "7",
    "category": "receiving",
    "values": {
-    "games": 4,
-    "rec": 5,
-    "yds": 79,
-    "ydsPerRec": 15.8,
-    "ydsPerGame": 19.8,
+    "games": 6,
+    "rec": 8,
+    "yds": 103,
+    "ydsPerRec": 12.9,
+    "ydsPerGame": 17.2,
     "lng": 35,
-    "td": 1
+    "td": 2
    }
   },
   {
@@ -170,11 +170,11 @@
    "number": "11",
    "category": "receiving",
    "values": {
-    "games": 8,
-    "rec": 20,
-    "yds": 279,
-    "ydsPerRec": 14,
-    "ydsPerGame": 34.9,
+    "games": 10,
+    "rec": 24,
+    "yds": 311,
+    "ydsPerRec": 13,
+    "ydsPerGame": 31.1,
     "lng": 52,
     "td": 1
    }
@@ -184,11 +184,11 @@
    "number": "13",
    "category": "receiving",
    "values": {
-    "games": 8,
-    "rec": 16,
-    "yds": 169,
-    "ydsPerRec": 10.6,
-    "ydsPerGame": 21.1,
+    "games": 10,
+    "rec": 19,
+    "yds": 193,
+    "ydsPerRec": 10.2,
+    "ydsPerGame": 19.3,
     "lng": 17,
     "td": 1
    }
@@ -198,11 +198,11 @@
    "number": "15",
    "category": "receiving",
    "values": {
-    "games": 4,
-    "rec": 4,
-    "yds": 77,
-    "ydsPerRec": 19.3,
-    "ydsPerGame": 19.3,
+    "games": 6,
+    "rec": 6,
+    "yds": 93,
+    "ydsPerRec": 15.5,
+    "ydsPerGame": 15.5,
     "lng": 50,
     "td": 1
    }
@@ -212,10 +212,10 @@
    "number": "1",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 10,
-    "assist": 7,
-    "tackles": 17,
+    "games": 10,
+    "solo": 12,
+    "assist": 9,
+    "tackles": 21,
     "fumRec": 1
    }
   },
@@ -224,10 +224,10 @@
    "number": "3",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 14,
-    "assist": 8,
-    "tackles": 22,
+    "games": 10,
+    "solo": 16,
+    "assist": 10,
+    "tackles": 26,
     "ff": 1,
     "int": 2
    }
@@ -237,10 +237,10 @@
    "number": "8",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 8,
-    "assist": 5,
-    "tackles": 13,
+    "games": 10,
+    "solo": 10,
+    "assist": 7,
+    "tackles": 17,
     "fumRec": 1
    }
   },
@@ -249,13 +249,13 @@
    "number": "10",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 27,
-    "assist": 17,
-    "tackles": 44,
-    "tfl": 4,
+    "games": 10,
+    "solo": 32,
+    "assist": 19,
+    "tackles": 51,
+    "tfl": 6,
     "sacks": 2,
-    "ff": 1
+    "ff": 2
    }
   },
   {
@@ -263,11 +263,11 @@
    "number": "14",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 8,
-    "assist": 3,
-    "tackles": 11,
-    "fumRec": 1
+    "games": 10,
+    "solo": 10,
+    "assist": 4,
+    "tackles": 14,
+    "fumRec": 2
    }
   },
   {
@@ -275,11 +275,11 @@
    "number": "15",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 10,
-    "assist": 7,
-    "tackles": 17,
-    "tfl": 6,
+    "games": 10,
+    "solo": 13,
+    "assist": 9,
+    "tackles": 22,
+    "tfl": 7,
     "sacks": 3
    }
   },
@@ -288,10 +288,10 @@
    "number": "20",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 24,
-    "assist": 12,
-    "tackles": 36,
+    "games": 10,
+    "solo": 31,
+    "assist": 16,
+    "tackles": 47,
     "int": 1
    }
   },
@@ -300,10 +300,10 @@
    "number": "21",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 14,
-    "assist": 11,
-    "tackles": 25
+    "games": 10,
+    "solo": 18,
+    "assist": 13,
+    "tackles": 31
    }
   },
   {
@@ -311,10 +311,10 @@
    "number": "22",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 28,
-    "assist": 16,
-    "tackles": 44,
+    "games": 10,
+    "solo": 36,
+    "assist": 23,
+    "tackles": 59,
     "tfl": 5,
     "sacks": 2,
     "fumRec": 1
@@ -325,11 +325,11 @@
    "number": "24",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 20,
-    "assist": 14,
-    "tackles": 34,
-    "tfl": 4,
+    "games": 10,
+    "solo": 25,
+    "assist": 16,
+    "tackles": 41,
+    "tfl": 6,
     "sacks": 1,
     "fumRec": 1
    }
@@ -339,10 +339,10 @@
    "number": "33",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 33,
-    "assist": 21,
-    "tackles": 54,
+    "games": 10,
+    "solo": 41,
+    "assist": 26,
+    "tackles": 67,
     "tfl": 3,
     "sacks": 2
    }
@@ -352,11 +352,11 @@
    "number": "44",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 33,
-    "assist": 21,
-    "tackles": 54,
-    "tfl": 1,
+    "games": 10,
+    "solo": 42,
+    "assist": 27,
+    "tackles": 69,
+    "tfl": 2,
     "sacks": 1
    }
   },
@@ -365,12 +365,12 @@
    "number": "50",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 20,
-    "assist": 12,
-    "tackles": 32,
-    "tfl": 2,
-    "sacks": 1,
+    "games": 10,
+    "solo": 25,
+    "assist": 15,
+    "tackles": 40,
+    "tfl": 4,
+    "sacks": 2,
     "ff": 1
    }
   },
@@ -379,12 +379,14 @@
    "number": "55",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 19,
-    "assist": 10,
-    "tackles": 29,
+    "games": 10,
+    "solo": 23,
+    "assist": 12,
+    "tackles": 35,
     "tfl": 7,
-    "ff": 1
+    "sacks": 1,
+    "ff": 1,
+    "fumRec": 1
    }
   },
   {
@@ -392,12 +394,12 @@
    "number": "64",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 12,
-    "assist": 7,
-    "tackles": 19,
-    "tfl": 7,
-    "sacks": 2
+    "games": 10,
+    "solo": 16,
+    "assist": 9,
+    "tackles": 25,
+    "tfl": 9,
+    "sacks": 3
    }
   },
   {
@@ -405,11 +407,11 @@
    "number": "75",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 17,
-    "assist": 9,
-    "tackles": 26,
-    "tfl": 3,
+    "games": 10,
+    "solo": 21,
+    "assist": 12,
+    "tackles": 33,
+    "tfl": 5,
     "sacks": 2
    }
   },
@@ -418,12 +420,12 @@
    "number": "88",
    "category": "defense",
    "values": {
-    "games": 8,
-    "solo": 14,
-    "assist": 12,
-    "tackles": 26,
-    "tfl": 7,
-    "sacks": 1
+    "games": 10,
+    "solo": 20,
+    "assist": 14,
+    "tackles": 34,
+    "tfl": 8,
+    "sacks": 2
    }
   },
   {
@@ -431,13 +433,13 @@
    "number": "18",
    "category": "kicking",
    "values": {
-    "games": 8,
-    "xpMade": 25,
-    "xpAtt": 27,
+    "games": 10,
+    "xpMade": 32,
+    "xpAtt": 35,
     "fgMade": 3,
     "fgAtt": 6,
     "lng": 28,
-    "pts": 34
+    "pts": 41
    }
   },
   {
@@ -445,12 +447,12 @@
    "number": "18",
    "category": "punting",
    "values": {
-    "games": 8,
-    "punts": 24,
-    "yds": 846,
-    "ydsPerPunt": 35.3,
+    "games": 10,
+    "punts": 28,
+    "yds": 999,
+    "ydsPerPunt": 35.7,
     "lng": 46,
-    "in20": 7
+    "in20": 8
    }
   },
   {
@@ -458,10 +460,10 @@
    "number": "5",
    "category": "kickReturn",
    "values": {
-    "games": 6,
-    "returns": 9,
-    "yds": 229,
-    "ydsPerReturn": 25.4,
+    "games": 8,
+    "returns": 11,
+    "yds": 268,
+    "ydsPerReturn": 24.4,
     "lng": 55
    }
   },
@@ -470,10 +472,10 @@
    "number": "8",
    "category": "kickReturn",
    "values": {
-    "games": 8,
-    "returns": 14,
-    "yds": 273,
-    "ydsPerReturn": 19.5,
+    "games": 10,
+    "returns": 17,
+    "yds": 324,
+    "ydsPerReturn": 19.1,
     "lng": 28
    }
   },
@@ -482,10 +484,10 @@
    "number": "3",
    "category": "puntReturn",
    "values": {
-    "games": 8,
-    "returns": 16,
-    "yds": 102,
-    "ydsPerReturn": 6.4,
+    "games": 9,
+    "returns": 18,
+    "yds": 117,
+    "ydsPerReturn": 6.5,
     "lng": 14
    }
   }
@@ -4239,6 +4241,988 @@
       "returns": 16,
       "yds": 102,
       "ydsPerReturn": 6.4,
+      "lng": 14
+     }
+    }
+   ]
+  },
+  {
+   "games": 9,
+   "rows": [
+    {
+     "name": "Owen Carter",
+     "number": "1",
+     "category": "passing",
+     "values": {
+      "games": 3,
+      "cmp": 6,
+      "att": 11,
+      "yds": 47,
+      "cmpPct": 54.5,
+      "ydsPerGame": 15.7,
+      "td": 0,
+      "int": 0,
+      "lng": 13,
+      "rating": 65.3
+     }
+    },
+    {
+     "name": "Luke Danner",
+     "number": "12",
+     "category": "passing",
+     "values": {
+      "games": 9,
+      "cmp": 94,
+      "att": 160,
+      "yds": 1228,
+      "cmpPct": 58.8,
+      "ydsPerGame": 136.4,
+      "td": 12,
+      "int": 5,
+      "lng": 56,
+      "rating": 95
+     }
+    },
+    {
+     "name": "Kai Mercer",
+     "number": "5",
+     "category": "rushing",
+     "values": {
+      "games": 9,
+      "carries": 82,
+      "yds": 616,
+      "ydsPerCarry": 7.5,
+      "ydsPerGame": 68.4,
+      "lng": 61,
+      "td": 1
+     }
+    },
+    {
+     "name": "Sam Whitfield",
+     "number": "6",
+     "category": "rushing",
+     "values": {
+      "games": 8,
+      "carries": 14,
+      "yds": 73,
+      "ydsPerCarry": 5.2,
+      "ydsPerGame": 9.1,
+      "lng": 20,
+      "td": 1
+     }
+    },
+    {
+     "name": "Colton Hayes",
+     "number": "9",
+     "category": "rushing",
+     "values": {
+      "games": 9,
+      "carries": 38,
+      "yds": 167,
+      "ydsPerCarry": 4.4,
+      "ydsPerGame": 18.6,
+      "lng": 24,
+      "td": 2
+     }
+    },
+    {
+     "name": "Luke Danner",
+     "number": "12",
+     "category": "rushing",
+     "values": {
+      "games": 9,
+      "carries": 48,
+      "yds": 126,
+      "ydsPerCarry": 2.6,
+      "ydsPerGame": 14,
+      "lng": 12,
+      "td": 2
+     }
+    },
+    {
+     "name": "Darius Cole",
+     "number": "24",
+     "category": "rushing",
+     "values": {
+      "games": 9,
+      "carries": 169,
+      "yds": 1141,
+      "ydsPerCarry": 6.8,
+      "ydsPerGame": 126.8,
+      "lng": 64,
+      "td": 14
+     }
+    },
+    {
+     "name": "Eli Novak",
+     "number": "3",
+     "category": "receiving",
+     "values": {
+      "games": 9,
+      "rec": 29,
+      "yds": 406,
+      "ydsPerRec": 14,
+      "ydsPerGame": 45.1,
+      "lng": 56,
+      "td": 4
+     }
+    },
+    {
+     "name": "Drew Halloran",
+     "number": "4",
+     "category": "receiving",
+     "values": {
+      "games": 5,
+      "rec": 10,
+      "yds": 111,
+      "ydsPerRec": 11.1,
+      "ydsPerGame": 22.2,
+      "lng": 17,
+      "td": 1
+     }
+    },
+    {
+     "name": "Kai Mercer",
+     "number": "5",
+     "category": "receiving",
+     "values": {
+      "games": 7,
+      "rec": 9,
+      "yds": 97,
+      "ydsPerRec": 10.8,
+      "ydsPerGame": 13.9,
+      "lng": 16,
+      "td": 2
+     }
+    },
+    {
+     "name": "Tobias Kerr",
+     "number": "7",
+     "category": "receiving",
+     "values": {
+      "games": 5,
+      "rec": 7,
+      "yds": 97,
+      "ydsPerRec": 13.9,
+      "ydsPerGame": 19.4,
+      "lng": 35,
+      "td": 2
+     }
+    },
+    {
+     "name": "Nate Pryor",
+     "number": "11",
+     "category": "receiving",
+     "values": {
+      "games": 9,
+      "rec": 22,
+      "yds": 291,
+      "ydsPerRec": 13.2,
+      "ydsPerGame": 32.3,
+      "lng": 52,
+      "td": 1
+     }
+    },
+    {
+     "name": "Ryan Kozlowski",
+     "number": "13",
+     "category": "receiving",
+     "values": {
+      "games": 9,
+      "rec": 18,
+      "yds": 189,
+      "ydsPerRec": 10.5,
+      "ydsPerGame": 21,
+      "lng": 17,
+      "td": 1
+     }
+    },
+    {
+     "name": "Grant Yoder",
+     "number": "15",
+     "category": "receiving",
+     "values": {
+      "games": 5,
+      "rec": 5,
+      "yds": 84,
+      "ydsPerRec": 16.8,
+      "ydsPerGame": 16.8,
+      "lng": 50,
+      "td": 1
+     }
+    },
+    {
+     "name": "Owen Carter",
+     "number": "1",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 11,
+      "assist": 8,
+      "tackles": 19,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Eli Novak",
+     "number": "3",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 15,
+      "assist": 9,
+      "tackles": 24,
+      "ff": 1,
+      "int": 2
+     }
+    },
+    {
+     "name": "Wyatt Brennan",
+     "number": "8",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 9,
+      "assist": 6,
+      "tackles": 15,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Caleb Ostrowski",
+     "number": "10",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 29,
+      "assist": 18,
+      "tackles": 47,
+      "tfl": 6,
+      "sacks": 2,
+      "ff": 2
+     }
+    },
+    {
+     "name": "Isaac Moreno",
+     "number": "14",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 9,
+      "assist": 3,
+      "tackles": 12,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Grant Yoder",
+     "number": "15",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 11,
+      "assist": 8,
+      "tackles": 19,
+      "tfl": 7,
+      "sacks": 3
+     }
+    },
+    {
+     "name": "Ethan Palmer",
+     "number": "20",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 28,
+      "assist": 14,
+      "tackles": 42,
+      "int": 1
+     }
+    },
+    {
+     "name": "Mason Kline",
+     "number": "21",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 16,
+      "assist": 12,
+      "tackles": 28
+     }
+    },
+    {
+     "name": "Logan Szabo",
+     "number": "22",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 31,
+      "assist": 19,
+      "tackles": 50,
+      "tfl": 5,
+      "sacks": 2,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Darius Cole",
+     "number": "24",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 24,
+      "assist": 15,
+      "tackles": 39,
+      "tfl": 6,
+      "sacks": 1,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Hunter Mazur",
+     "number": "33",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 36,
+      "assist": 22,
+      "tackles": 58,
+      "tfl": 3,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Jacob Wenzel",
+     "number": "44",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 36,
+      "assist": 23,
+      "tackles": 59,
+      "tfl": 1,
+      "sacks": 1
+     }
+    },
+    {
+     "name": "Dominic Russo",
+     "number": "50",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 23,
+      "assist": 14,
+      "tackles": 37,
+      "tfl": 2,
+      "sacks": 1,
+      "ff": 1
+     }
+    },
+    {
+     "name": "Austin Yeager",
+     "number": "55",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 22,
+      "assist": 11,
+      "tackles": 33,
+      "tfl": 7,
+      "sacks": 1,
+      "ff": 1,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Gavin Lutz",
+     "number": "64",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 14,
+      "assist": 8,
+      "tackles": 22,
+      "tfl": 7,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Evan Bartholomew",
+     "number": "75",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 19,
+      "assist": 10,
+      "tackles": 29,
+      "tfl": 3,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Carter Lisko",
+     "number": "88",
+     "category": "defense",
+     "values": {
+      "games": 9,
+      "solo": 17,
+      "assist": 13,
+      "tackles": 30,
+      "tfl": 8,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Brady Simmons",
+     "number": "18",
+     "category": "kicking",
+     "values": {
+      "games": 9,
+      "xpMade": 29,
+      "xpAtt": 32,
+      "fgMade": 3,
+      "fgAtt": 6,
+      "lng": 28,
+      "pts": 38
+     }
+    },
+    {
+     "name": "Brady Simmons",
+     "number": "18",
+     "category": "punting",
+     "values": {
+      "games": 9,
+      "punts": 26,
+      "yds": 910,
+      "ydsPerPunt": 35,
+      "lng": 46,
+      "in20": 7
+     }
+    },
+    {
+     "name": "Kai Mercer",
+     "number": "5",
+     "category": "kickReturn",
+     "values": {
+      "games": 7,
+      "returns": 10,
+      "yds": 257,
+      "ydsPerReturn": 25.7,
+      "lng": 55
+     }
+    },
+    {
+     "name": "Wyatt Brennan",
+     "number": "8",
+     "category": "kickReturn",
+     "values": {
+      "games": 9,
+      "returns": 16,
+      "yds": 302,
+      "ydsPerReturn": 18.9,
+      "lng": 28
+     }
+    },
+    {
+     "name": "Eli Novak",
+     "number": "3",
+     "category": "puntReturn",
+     "values": {
+      "games": 8,
+      "returns": 16,
+      "yds": 102,
+      "ydsPerReturn": 6.4,
+      "lng": 14
+     }
+    }
+   ]
+  },
+  {
+   "games": 10,
+   "rows": [
+    {
+     "name": "Owen Carter",
+     "number": "1",
+     "category": "passing",
+     "values": {
+      "games": 4,
+      "cmp": 7,
+      "att": 13,
+      "yds": 59,
+      "cmpPct": 53.8,
+      "ydsPerGame": 14.8,
+      "td": 0,
+      "int": 0,
+      "lng": 13,
+      "rating": 65.9
+     }
+    },
+    {
+     "name": "Luke Danner",
+     "number": "12",
+     "category": "passing",
+     "values": {
+      "games": 10,
+      "cmp": 102,
+      "att": 176,
+      "yds": 1305,
+      "cmpPct": 58,
+      "ydsPerGame": 130.5,
+      "td": 12,
+      "int": 5,
+      "lng": 56,
+      "rating": 92.2
+     }
+    },
+    {
+     "name": "Kai Mercer",
+     "number": "5",
+     "category": "rushing",
+     "values": {
+      "games": 10,
+      "carries": 92,
+      "yds": 688,
+      "ydsPerCarry": 7.5,
+      "ydsPerGame": 68.8,
+      "lng": 61,
+      "td": 1
+     }
+    },
+    {
+     "name": "Sam Whitfield",
+     "number": "6",
+     "category": "rushing",
+     "values": {
+      "games": 9,
+      "carries": 16,
+      "yds": 84,
+      "ydsPerCarry": 5.3,
+      "ydsPerGame": 9.3,
+      "lng": 20,
+      "td": 1
+     }
+    },
+    {
+     "name": "Colton Hayes",
+     "number": "9",
+     "category": "rushing",
+     "values": {
+      "games": 10,
+      "carries": 42,
+      "yds": 181,
+      "ydsPerCarry": 4.3,
+      "ydsPerGame": 18.1,
+      "lng": 24,
+      "td": 3
+     }
+    },
+    {
+     "name": "Luke Danner",
+     "number": "12",
+     "category": "rushing",
+     "values": {
+      "games": 10,
+      "carries": 52,
+      "yds": 126,
+      "ydsPerCarry": 2.4,
+      "ydsPerGame": 12.6,
+      "lng": 12,
+      "td": 2
+     }
+    },
+    {
+     "name": "Darius Cole",
+     "number": "24",
+     "category": "rushing",
+     "values": {
+      "games": 10,
+      "carries": 189,
+      "yds": 1281,
+      "ydsPerCarry": 6.8,
+      "ydsPerGame": 128.1,
+      "lng": 64,
+      "td": 16
+     }
+    },
+    {
+     "name": "Eli Novak",
+     "number": "3",
+     "category": "receiving",
+     "values": {
+      "games": 10,
+      "rec": 33,
+      "yds": 456,
+      "ydsPerRec": 13.8,
+      "ydsPerGame": 45.6,
+      "lng": 56,
+      "td": 4
+     }
+    },
+    {
+     "name": "Drew Halloran",
+     "number": "4",
+     "category": "receiving",
+     "values": {
+      "games": 5,
+      "rec": 10,
+      "yds": 111,
+      "ydsPerRec": 11.1,
+      "ydsPerGame": 22.2,
+      "lng": 17,
+      "td": 1
+     }
+    },
+    {
+     "name": "Kai Mercer",
+     "number": "5",
+     "category": "receiving",
+     "values": {
+      "games": 7,
+      "rec": 9,
+      "yds": 97,
+      "ydsPerRec": 10.8,
+      "ydsPerGame": 13.9,
+      "lng": 16,
+      "td": 2
+     }
+    },
+    {
+     "name": "Tobias Kerr",
+     "number": "7",
+     "category": "receiving",
+     "values": {
+      "games": 6,
+      "rec": 8,
+      "yds": 103,
+      "ydsPerRec": 12.9,
+      "ydsPerGame": 17.2,
+      "lng": 35,
+      "td": 2
+     }
+    },
+    {
+     "name": "Nate Pryor",
+     "number": "11",
+     "category": "receiving",
+     "values": {
+      "games": 10,
+      "rec": 24,
+      "yds": 311,
+      "ydsPerRec": 13,
+      "ydsPerGame": 31.1,
+      "lng": 52,
+      "td": 1
+     }
+    },
+    {
+     "name": "Ryan Kozlowski",
+     "number": "13",
+     "category": "receiving",
+     "values": {
+      "games": 10,
+      "rec": 19,
+      "yds": 193,
+      "ydsPerRec": 10.2,
+      "ydsPerGame": 19.3,
+      "lng": 17,
+      "td": 1
+     }
+    },
+    {
+     "name": "Grant Yoder",
+     "number": "15",
+     "category": "receiving",
+     "values": {
+      "games": 6,
+      "rec": 6,
+      "yds": 93,
+      "ydsPerRec": 15.5,
+      "ydsPerGame": 15.5,
+      "lng": 50,
+      "td": 1
+     }
+    },
+    {
+     "name": "Owen Carter",
+     "number": "1",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 12,
+      "assist": 9,
+      "tackles": 21,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Eli Novak",
+     "number": "3",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 16,
+      "assist": 10,
+      "tackles": 26,
+      "ff": 1,
+      "int": 2
+     }
+    },
+    {
+     "name": "Wyatt Brennan",
+     "number": "8",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 10,
+      "assist": 7,
+      "tackles": 17,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Caleb Ostrowski",
+     "number": "10",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 32,
+      "assist": 19,
+      "tackles": 51,
+      "tfl": 6,
+      "sacks": 2,
+      "ff": 2
+     }
+    },
+    {
+     "name": "Isaac Moreno",
+     "number": "14",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 10,
+      "assist": 4,
+      "tackles": 14,
+      "fumRec": 2
+     }
+    },
+    {
+     "name": "Grant Yoder",
+     "number": "15",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 13,
+      "assist": 9,
+      "tackles": 22,
+      "tfl": 7,
+      "sacks": 3
+     }
+    },
+    {
+     "name": "Ethan Palmer",
+     "number": "20",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 31,
+      "assist": 16,
+      "tackles": 47,
+      "int": 1
+     }
+    },
+    {
+     "name": "Mason Kline",
+     "number": "21",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 18,
+      "assist": 13,
+      "tackles": 31
+     }
+    },
+    {
+     "name": "Logan Szabo",
+     "number": "22",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 36,
+      "assist": 23,
+      "tackles": 59,
+      "tfl": 5,
+      "sacks": 2,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Darius Cole",
+     "number": "24",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 25,
+      "assist": 16,
+      "tackles": 41,
+      "tfl": 6,
+      "sacks": 1,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Hunter Mazur",
+     "number": "33",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 41,
+      "assist": 26,
+      "tackles": 67,
+      "tfl": 3,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Jacob Wenzel",
+     "number": "44",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 42,
+      "assist": 27,
+      "tackles": 69,
+      "tfl": 2,
+      "sacks": 1
+     }
+    },
+    {
+     "name": "Dominic Russo",
+     "number": "50",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 25,
+      "assist": 15,
+      "tackles": 40,
+      "tfl": 4,
+      "sacks": 2,
+      "ff": 1
+     }
+    },
+    {
+     "name": "Austin Yeager",
+     "number": "55",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 23,
+      "assist": 12,
+      "tackles": 35,
+      "tfl": 7,
+      "sacks": 1,
+      "ff": 1,
+      "fumRec": 1
+     }
+    },
+    {
+     "name": "Gavin Lutz",
+     "number": "64",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 16,
+      "assist": 9,
+      "tackles": 25,
+      "tfl": 9,
+      "sacks": 3
+     }
+    },
+    {
+     "name": "Evan Bartholomew",
+     "number": "75",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 21,
+      "assist": 12,
+      "tackles": 33,
+      "tfl": 5,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Carter Lisko",
+     "number": "88",
+     "category": "defense",
+     "values": {
+      "games": 10,
+      "solo": 20,
+      "assist": 14,
+      "tackles": 34,
+      "tfl": 8,
+      "sacks": 2
+     }
+    },
+    {
+     "name": "Brady Simmons",
+     "number": "18",
+     "category": "kicking",
+     "values": {
+      "games": 10,
+      "xpMade": 32,
+      "xpAtt": 35,
+      "fgMade": 3,
+      "fgAtt": 6,
+      "lng": 28,
+      "pts": 41
+     }
+    },
+    {
+     "name": "Brady Simmons",
+     "number": "18",
+     "category": "punting",
+     "values": {
+      "games": 10,
+      "punts": 28,
+      "yds": 999,
+      "ydsPerPunt": 35.7,
+      "lng": 46,
+      "in20": 8
+     }
+    },
+    {
+     "name": "Kai Mercer",
+     "number": "5",
+     "category": "kickReturn",
+     "values": {
+      "games": 8,
+      "returns": 11,
+      "yds": 268,
+      "ydsPerReturn": 24.4,
+      "lng": 55
+     }
+    },
+    {
+     "name": "Wyatt Brennan",
+     "number": "8",
+     "category": "kickReturn",
+     "values": {
+      "games": 10,
+      "returns": 17,
+      "yds": 324,
+      "ydsPerReturn": 19.1,
+      "lng": 28
+     }
+    },
+    {
+     "name": "Eli Novak",
+     "number": "3",
+     "category": "puntReturn",
+     "values": {
+      "games": 9,
+      "returns": 18,
+      "yds": 117,
+      "ydsPerReturn": 6.5,
       "lng": 14
      }
     }
