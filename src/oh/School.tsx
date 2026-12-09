@@ -3,6 +3,7 @@ import type { SchoolGame, SchoolSeason } from '../ohio/stateModel';
 import { SkyIcon } from '../components/SkyIcon';
 import { describeSky, worthMentioning } from '../schedule/weather';
 import { isDemo } from './demo';
+import { stateName } from './stateName';
 import { countVisit } from './visits';
 import { installAs } from './install';
 import { leagueTable, type LeagueRow } from './leagueTable';
@@ -764,9 +765,12 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
   ) : null;
 
   /*
-   * The demo is shown to one school as if it were their page, so it drops the
-   * directory's ways out — following another school, the privacy notice — and
-   * keeps only the line saying what is sample. A real school's page keeps both.
+   * The free directory page's way out: following another school, and the
+   * privacy notice. A paying school's pages carry none of it — not this, not
+   * the upsell — because each is installed as that school's own app, and Tom
+   * wants nothing on it pointing at another school or at the site behind it.
+   * The demo is shown to a prospect as their own page, so it keeps only the
+   * line saying what is sample.
    */
   const footer = isDemo() ? (
     demoNote
@@ -859,7 +863,9 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
             {/* No win-loss line here: the hub is in front of every sport this
                 school sells, and a football record under the school's name
                 would be a claim about all of them. */}
-            <p className="oh-hub-city">{season.school.city}, Ohio</p>
+            <p className="oh-hub-city">
+              {season.school.city}, {stateName(slug)}
+            </p>
           </div>
           <ModeButton mode={mode} onToggle={toggleMode} />
         </div>
@@ -887,17 +893,6 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
         </div>
 
         {demoNote}
-
-        {!isDemo() && (
-          <div className="oh-hub-foot">
-            <button type="button" className="oh-hub-change" onClick={onChange}>
-              Follow a different school
-            </button>
-            <a className="oh-hub-privacy" href="/oh/?privacy">
-              Privacy
-            </a>
-          </div>
-        )}
       </div>
     );
   }
@@ -1199,25 +1194,10 @@ export function School({ slug, onChange }: { slug: string; onChange: () => void 
                 ) : (
                   <p className="empty-text">No schedule added yet for {sportLabel(sport)}.</p>
                 )}
-                {/* An upsell naming another school's app has no place on a
-                    page a prospect is being shown as their own. */}
-                {!isDemo() && (
-                  <p className="filter-line">
-                    <span>
-                      <a
-                        href={`mailto:tom@scottforge.ai?subject=${encodeURIComponent(
-                          `An app of our own — ${season.school.name}`,
-                        )}`}
-                      >
-                        Want your own installable app, like Poland&rsquo;s?
-                      </a>
-                    </span>
-                  </p>
-                )}
               </>
             )}
 
-            {footer}
+            {demoNote}
           </div>
         )
       ) : (
