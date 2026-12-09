@@ -1,0 +1,160 @@
+{
+ "slug": "neshannock-new-castle",
+ "sport": "boys basketball",
+ "updated": "2026-12-09",
+ "source": "https://www.maxpreps.com/pa/new-castle/neshannock-lancers/basketball/schedule/",
+ "games": [
+  {
+   "date": "2026-12-04",
+   "time": "7:30 PM",
+   "opponent": "Ambridge",
+   "opponentCity": "Ambridge",
+   "home": true,
+   "result": {
+    "us": 63,
+    "them": 32
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "time": "7:30 PM",
+   "opponent": "Mercyhurst Prep",
+   "opponentCity": "Erie",
+   "home": true,
+   "result": {
+    "us": 53,
+    "them": 49
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "time": "7:30 PM",
+   "opponent": "Heartland Christian",
+   "opponentCity": "Columbiana",
+   "home": true,
+   "result": {
+    "us": 62,
+    "them": 57
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "time": "7:30 PM",
+   "opponent": "Laurel",
+   "opponentCity": "New Castle",
+   "home": true
+  },
+  {
+   "date": "2026-12-12",
+   "time": "5:15 PM",
+   "opponent": "Poland Seminary",
+   "opponentCity": "Poland",
+   "home": false
+  },
+  {
+   "date": "2026-12-13",
+   "time": "4:30 PM",
+   "opponent": "Central Valley",
+   "opponentCity": "Monaca",
+   "home": true
+  },
+  {
+   "date": "2026-12-16",
+   "time": "7:30 PM",
+   "opponent": "Shenango",
+   "opponentCity": "New Castle",
+   "home": false
+  },
+  {
+   "date": "2026-12-18",
+   "time": "7:30 PM",
+   "opponent": "New Brighton",
+   "opponentCity": "New Brighton",
+   "home": true
+  },
+  {
+   "date": "2026-12-22",
+   "time": "7:30 PM",
+   "opponent": "Beaver Falls",
+   "opponentCity": "Beaver Falls",
+   "home": false
+  },
+  {
+   "date": "2026-12-29",
+   "time": "7:30 PM",
+   "opponent": "Union Area",
+   "opponentCity": "New Castle",
+   "home": true
+  },
+  {
+   "date": "2026-12-30",
+   "time": "6:30 PM",
+   "opponent": "Grove City",
+   "opponentCity": "Grove City",
+   "home": true
+  },
+  {
+   "date": "2027-01-05",
+   "time": "7:30 PM",
+   "opponent": "Aliquippa",
+   "opponentCity": "Aliquippa",
+   "home": false
+  },
+  {
+   "date": "2027-01-12",
+   "time": "7:30 PM",
+   "opponent": "Mohawk Area",
+   "opponentCity": "Bessemer",
+   "home": false
+  },
+  {
+   "date": "2027-01-16",
+   "time": "4:30 PM",
+   "opponent": "Winchester Thurston",
+   "opponentCity": "Pittsburgh",
+   "home": false
+  },
+  {
+   "date": "2027-01-19",
+   "time": "7:30 PM",
+   "opponent": "Shenango",
+   "opponentCity": "New Castle",
+   "home": true
+  },
+  {
+   "date": "2027-01-22",
+   "time": "7:30 PM",
+   "opponent": "New Brighton",
+   "opponentCity": "New Brighton",
+   "home": false
+  },
+  {
+   "date": "2027-01-26",
+   "time": "7:30 PM",
+   "opponent": "Beaver Falls",
+   "opponentCity": "Beaver Falls",
+   "home": true
+  },
+  {
+   "date": "2027-01-29",
+   "time": "7:30 PM",
+   "opponent": "Aliquippa",
+   "opponentCity": "Aliquippa",
+   "home": true
+  },
+  {
+   "date": "2027-02-05",
+   "time": "7:30 PM",
+   "opponent": "Mohawk Area",
+   "opponentCity": "Bessemer",
+   "home": true
+  },
+  {
+   "date": "2027-02-08",
+   "time": "7:30 PM",
+   "opponent": "West Allegheny",
+   "opponentCity": "Imperial",
+   "home": false
+  }
+ ]
+}

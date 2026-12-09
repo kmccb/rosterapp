@@ -133,6 +133,9 @@ not a config bug — wait for the next cron. Consequences:
   Nov–Mar. The fan page pairs a final with its own row by date plus a shared word of opponent
   name or town (`withScores`, `src/oh/scores.ts`); a typed score wins, unlisted games aren't added.
   Poland basketball (varsity + JV) is the first; **Poland is not in `paid-schools.json`**.
+  Neshannock (PA) has five: boys varsity/JV/freshman, girls varsity/JV — its panel sports must
+  carry exactly those names (`boys freshman basketball` …) or the database calls them not live and
+  the next run takes the files down.
 
 ## Short addresses
 

@@ -9,6 +9,31 @@
       "slug": "poland-seminary-poland",
       "sport": "boys jv basketball",
       "schedule": "https://www.maxpreps.com/oh/poland/poland-seminary-bulldogs/basketball/jv/schedule/"
+    },
+    {
+      "slug": "neshannock-new-castle",
+      "sport": "boys basketball",
+      "schedule": "https://www.maxpreps.com/pa/new-castle/neshannock-lancers/basketball/schedule/"
+    },
+    {
+      "slug": "neshannock-new-castle",
+      "sport": "boys jv basketball",
+      "schedule": "https://www.maxpreps.com/pa/new-castle/neshannock-lancers/basketball/jv/schedule/"
+    },
+    {
+      "slug": "neshannock-new-castle",
+      "sport": "boys freshman basketball",
+      "schedule": "https://www.maxpreps.com/pa/new-castle/neshannock-lancers/basketball/freshman/schedule/"
+    },
+    {
+      "slug": "neshannock-new-castle",
+      "sport": "girls basketball",
+      "schedule": "https://www.maxpreps.com/pa/new-castle/neshannock-lancers/basketball/girls/schedule/"
+    },
+    {
+      "slug": "neshannock-new-castle",
+      "sport": "girls jv basketball",
+      "schedule": "https://www.maxpreps.com/pa/new-castle/neshannock-lancers/basketball/girls/jv/schedule/"
     }
   ]
 }
